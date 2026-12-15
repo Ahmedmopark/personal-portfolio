@@ -5,26 +5,19 @@ const { execSync } = require('child_process');
 const DIST_DIR = path.join(__dirname, 'dist');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// Helper to remove directory recursively
 function cleanDirSync(dirPath) {
   if (fs.existsSync(dirPath)) {
     fs.rmSync(dirPath, { recursive: true, force: true });
   }
 }
 
-// Helper to copy directory recursively
 function copyDirSync(src, dest, excludeFiles = []) {
   fs.mkdirSync(dest, { recursive: true });
   const entries = fs.readdirSync(src, { withFileTypes: true });
-
-  for (let entry of entries) {
+  for (const entry of entries) {
+    if (excludeFiles.includes(entry.name)) continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
-
-    if (excludeFiles.includes(entry.name)) {
-      continue;
-    }
-
     if (entry.isDirectory()) {
       copyDirSync(srcPath, destPath, excludeFiles);
     } else {
@@ -33,50 +26,85 @@ function copyDirSync(src, dest, excludeFiles = []) {
   }
 }
 
-// CSS Minifier
 function minifyCSS(css) {
   return css
-    .replace(/\/\*[\s\S]*?\*\//g, '') // Remove comments
-    .replace(/\s+/g, ' ')             // Collapse whitespace
-    .replace(/\s*([{\}:;,])\s*/g, '$1') // Remove spaces around characters
-    .replace(/;}/g, '}')              // Remove trailing semicolons
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{\}:;,])\s*/g, '$1')
+    .replace(/;}/g, '}')
     .trim();
 }
 
-// JS Minifier
+// Safe JS minifier: strips block/line comments outside strings & trims blank lines without collapsing ASI-sensitive newlines
 function minifyJS(js) {
-  return js
-    .replace(/\/\*[\s\S]*?\*\//g, '') // Remove block comments
-    .replace(/(?:^|\s)\/\/.*$/gm, '')  // Remove line comments
-    .replace(/\s+/g, ' ')              // Collapse whitespace
-    .trim();
+  let out = '';
+  let i = 0;
+  const n = js.length;
+  while (i < n) {
+    const ch = js[i];
+    const next = js[i + 1];
+    // Strings and template literals
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < n) {
+        if (js[i] === '\\') {
+          out += js[i] + (js[i + 1] || '');
+          i += 2;
+          continue;
+        }
+        out += js[i];
+        if (js[i] === quote) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      continue;
+    }
+    // Line comment
+    if (ch === '/' && next === '/') {
+      i += 2;
+      while (i < n && js[i] !== '\n') i++;
+      continue;
+    }
+    // Block comment
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < n && !(js[i] === '*' && js[i + 1] === '/')) i++;
+      i += 2;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join('\n');
 }
 
-// HTML Minifier (safe & simple)
 function minifyHTML(html) {
   return html
-    .replace(/<!--[\s\S]*?-->/g, '') // Remove HTML comments
-    .replace(/\s+/g, ' ')            // Collapse consecutive whitespace
-    .replace(/>\s+</g, '><')          // Remove spaces between tags
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/>\s+</g, '><')
+    .replace(/\s{2,}/g, ' ')
     .trim();
 }
 
-// Helper to parse key="value" attributes
 function parseAttributes(attrStr) {
   const attrs = {};
   const regex = /([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
   let match;
   while ((match = regex.exec(attrStr)) !== null) {
-    const key = match[1];
-    const val = match[2] || match[3] || match[4] || '';
-    attrs[key] = val;
+    attrs[match[1]] = match[2] ?? match[3] ?? match[4] ?? '';
   }
   return attrs;
 }
 
-// Inline data-lucide icons into HTML content
 function inlineIconsInHtml(htmlContent, fileName) {
-  // Match <i ... data-lucide="icon-name" ...></i> or <i ... data-lucide="icon-name" ... />
   const iconRegex = /<i\s+([^>]*?data-lucide=["']([^"']+)["']?[^>]*?)(?:\/>|><\/i>)/gi;
   let matchCount = 0;
 
@@ -87,131 +115,74 @@ function inlineIconsInHtml(htmlContent, fileName) {
 
     if (!fs.existsSync(svgPath)) {
       console.warn(`  [Warning] Icon "${cleanIconName}" not found at ${svgPath} in ${fileName}`);
-      return match; // Return unchanged if not found
+      return match;
     }
 
     const svgContent = fs.readFileSync(svgPath, 'utf8');
     const svgStartRegex = /<svg([^>]*?)>/i;
     const svgStartMatch = svgContent.match(svgStartRegex);
-    
-    if (!svgStartMatch) {
-      return match;
-    }
+    if (!svgStartMatch) return match;
 
     const svgAttributes = parseAttributes(svgStartMatch[1]);
+    const mergedClass = `${svgAttributes.class || ''} ${attributes.class || ''}`.replace(/\s+/g, ' ').trim();
+    const mergedAttributes = { ...svgAttributes, ...attributes, class: mergedClass };
+    mergedAttributes['aria-hidden'] = 'true';
 
-    // Merge classes: svg classes + i classes
-    const svgClass = svgAttributes.class || '';
-    const iClass = attributes.class || '';
-    const mergedClass = `${svgClass} ${iClass}`.replace(/\s+/g, ' ').trim();
-
-    // Merge other attributes, i tag overrides svg
-    const mergedAttributes = { ...svgAttributes, ...attributes };
-    // Keep data-lucide attribute so JavaScript selectors still function
-    mergedAttributes.class = mergedClass;
-
-    // Convert attributes object back to string
     const attrString = Object.entries(mergedAttributes)
       .map(([key, val]) => `${key}="${val}"`)
       .join(' ');
 
-    const newSvgContent = svgContent.replace(svgStartRegex, `<svg ${attrString}>`);
     matchCount++;
-    return newSvgContent;
+    return svgContent.replace(svgStartRegex, `<svg ${attrString}>`);
   });
 
   return { content: inlined, count: matchCount };
 }
 
-// Strip the lucide.min.js script tag
-function stripLucideScript(htmlContent) {
-  const scriptRegex = /<script\s+[^>]*?src=["'][^"']*?lucide\.min\.js[^"']*?["'][^>]*?><\/script>/gi;
-  return htmlContent.replace(scriptRegex, '');
-}
-
-async function build() {
+function build() {
   console.log('=== Starting Optimized Build Process ===');
 
-  // 1. Run Tailwind
   console.log('1. Compiling and minifying Tailwind CSS...');
-  try {
-    execSync('npx tailwindcss -i ./tailwind-input.css -o ./public/tailwind.min.css --minify', { stdio: 'inherit' });
-  } catch (err) {
-    console.error('Tailwind compilation failed:', err);
-    process.exit(1);
-  }
+  execSync('npm run build:tailwind', { stdio: 'inherit' });
 
-  // 2. Minify custom styles and scripts
   console.log('2. Minifying custom style.css & script.js...');
-  try {
-    const styleCss = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'style.min.css'), minifyCSS(styleCss), 'utf8');
+  const styleCss = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'style.min.css'), minifyCSS(styleCss), 'utf8');
 
-    const scriptJs = fs.readFileSync(path.join(__dirname, 'script.js'), 'utf8');
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'script.min.js'), minifyJS(scriptJs), 'utf8');
-    console.log('  Minified style.css and script.js successfully.');
-  } catch (err) {
-    console.error('Minification of source styles/scripts failed:', err);
-    process.exit(1);
-  }
+  const scriptJs = fs.readFileSync(path.join(__dirname, 'script.js'), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'script.min.js'), minifyJS(scriptJs), 'utf8');
 
-  // 3. Clean and recreate dist directory
   console.log('3. Preparing dist/ directory...');
   cleanDirSync(DIST_DIR);
-  fs.mkdirSync(DIST_DIR);
+  fs.mkdirSync(DIST_DIR, { recursive: true });
 
-  // 4. Copy public directory (excluding lucide.min.js and unminified files)
   console.log('4. Copying assets to dist/public/...');
   copyDirSync(PUBLIC_DIR, path.join(DIST_DIR, 'public'), ['lucide.min.js']);
 
-  // 5. Copy root config and favicon files
   console.log('5. Copying root config and favicon files to dist/...');
-  const filesToCopy = [
-    'favicon.ico',
-    'favicon-16x16.png',
-    'favicon-32x32.png',
-    'favicon.png',
-    '_headers',
-    '_redirects'
-  ];
+  const filesToCopy = ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon.png', '_headers', '_redirects'];
   for (const file of filesToCopy) {
     const srcPath = path.join(__dirname, file);
-    const destPath = path.join(DIST_DIR, file);
     if (fs.existsSync(srcPath)) {
-      fs.copyFileSync(srcPath, destPath);
+      fs.copyFileSync(srcPath, path.join(DIST_DIR, file));
     }
   }
 
-  // 6. Inline Lucide Icons in HTML files and write to dist/
-  console.log('6. Processing HTML files (Inlining icons & removing Lucide script)...');
-  const files = fs.readdirSync(__dirname);
-  const htmlFiles = files.filter(file => file.endsWith('.html'));
-
+  console.log('6. Processing HTML files (inlining Lucide SVGs & minifying)...');
+  const htmlFiles = fs.readdirSync(__dirname).filter(file => file.endsWith('.html'));
   let totalInlinedIcons = 0;
+
   for (const htmlFile of htmlFiles) {
     const filePath = path.join(__dirname, htmlFile);
     let content = fs.readFileSync(filePath, 'utf8');
-
-    // Inline the icons
     const inlineResult = inlineIconsInHtml(content, htmlFile);
-    content = inlineResult.content;
+    content = minifyHTML(inlineResult.content);
     totalInlinedIcons += inlineResult.count;
-
-    // Strip Lucide script tag
-    content = stripLucideScript(content);
-
-    // Minify HTML content
-    content = minifyHTML(content);
-
-    // Save optimized HTML inside dist/
     fs.writeFileSync(path.join(DIST_DIR, htmlFile), content, 'utf8');
     console.log(`  Processed ${htmlFile}: inlined ${inlineResult.count} icons.`);
   }
 
-  console.log(`\n=== Build Completed Successfully! ===`);
-  console.log(`- Deployed Output: dist/`);
-  console.log(`- Total Icons Inlined: ${totalInlinedIcons}`);
-  console.log(`- Eliminated JS Overhead: lucide.min.js (328KB) completely removed!`);
+  console.log(`\n=== Build Completed! (${htmlFiles.length} pages, ${totalInlinedIcons} icons inlined) ===`);
 }
 
 build();

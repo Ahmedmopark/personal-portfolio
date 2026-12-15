@@ -1,43 +1,12 @@
 /* ============================================================
-   AHMED MUBARAK PORTFOLIO — script.js v5.0
-   Optimized, secure, interactive, performant
+   AHMED MOBARAK PORTFOLIO — script.js
+   Clean, modular, zero-lag interactive engine
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
 
-  /* ══════════════════════════════════════════════════
-     1. PRELOADER
-  ══════════════════════════════════════════════════ */
-  const preloader = document.getElementById('preloader');
-  const loaderProgress = document.getElementById('loader-progress');
-
-  if (preloader && loaderProgress) {
-    let progress = 0;
-    const tick = setInterval(() => {
-      progress += Math.random() * 35 + 5;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(tick);
-        loaderProgress.style.width = '100%';
-        setTimeout(() => {
-          preloader.classList.add('hidden');
-          document.body.classList.add('loaded');
-          startTyping();
-        }, 400);
-      } else {
-        loaderProgress.style.width = `${progress}%`;
-      }
-    }, 70);
-  } else {
-    document.body.classList.add('loaded');
-    startTyping();
-  }
-
-  /* ══════════════════════════════════════════════════
-     2. THEME MANAGEMENT
-  ══════════════════════════════════════════════════ */
-  const themeToggles = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
-
+  /* ── 1. THEME MANAGEMENT ───────────────────────────────── */
   const applyTheme = (dark) => {
     document.documentElement.classList.toggle('dark', dark);
     localStorage.setItem('theme', dark ? 'dark' : 'light');
@@ -47,669 +16,570 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
 
-  themeToggles.forEach(btn => btn.addEventListener('click', () => {
-    applyTheme(!document.documentElement.classList.contains('dark'));
-  }));
+  document.querySelectorAll('#theme-toggle, #theme-toggle-mobile').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+  });
 
-  /* ══════════════════════════════════════════════════
-     3. LUCIDE ICONS
-  ══════════════════════════════════════════════════ */
-  if (window.lucide) lucide.createIcons();
-
-  /* ══════════════════════════════════════════════════
-     4. TYPING ANIMATION (Hero)
-  ══════════════════════════════════════════════════ */
-  function startTyping() {
-    const el = document.getElementById('typing-text');
-    if (!el) return;
-
-    const phrases = [
-      'أصمم أنظمة ري موفّرة للمياه',
-      'أحسب الاحتياجات المائية بدقة',
-      'أصمم شبكات التنقيط والرش',
-      'أبتكر حلول الري المستدامة',
-    ];
-
-    let phraseIdx = 0, charIdx = 0, deleting = false;
-
-    const type = () => {
-      const current = phrases[phraseIdx];
-      if (deleting) {
-        el.textContent = current.substring(0, charIdx--);
-      } else {
-        el.textContent = current.substring(0, charIdx++);
-      }
-
-      let delay = deleting ? 40 : 80;
-
-      if (!deleting && charIdx > current.length) {
-        delay = 2000;
-        deleting = true;
-      } else if (deleting && charIdx < 0) {
-        deleting = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-        charIdx = 0;
-        delay = 400;
-      }
-
-      setTimeout(type, delay);
-    };
-
-    setTimeout(type, 600);
+  /* ── 2. TOAST NOTIFICATION ─────────────────────────────── */
+  let toastTimer = null;
+  function showToast(msg) {
+    let toast = document.getElementById('toast-msg');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast-msg';
+      toast.className = 'toast-msg';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  /* ══════════════════════════════════════════════════
-     5. CUSTOM CURSOR
-  ══════════════════════════════════════════════════ */
-  const cursorDot = document.getElementById('cursor-dot');
-  const cursorFollower = document.getElementById('cursor-follower');
-  let mouseX = 0, mouseY = 0, fX = 0, fY = 0;
+  /* ── 3. BILINGUAL SWITCHER (AR / EN) ───────────────────── */
+  let currentLang = localStorage.getItem('lang') || 'ar';
 
-  if (cursorDot && cursorFollower && window.matchMedia('(pointer: fine)').matches) {
-    cursorDot.classList.remove('hidden');
-    cursorFollower.classList.remove('hidden');
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ar';
+    const isEn = currentLang === 'en';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+    localStorage.setItem('lang', currentLang);
 
-    const moveCursor = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%,-50%)`;
+    document.querySelectorAll('[data-ar][data-en]').forEach((el) => {
+      const val = el.getAttribute(isEn ? 'data-en' : 'data-ar');
+      if (val !== null) el.textContent = val;
+    });
 
-      const profileEl = document.querySelector('.profile-zone');
-      if (profileEl) {
-        const r = profileEl.getBoundingClientRect();
-        profileEl.style.setProperty('--mouse-x', `${((e.clientX - r.left) / r.width) * 100}%`);
-        profileEl.style.setProperty('--mouse-y', `${((e.clientY - r.top) / r.height) * 100}%`);
-      }
-    };
+    document.querySelectorAll('[data-placeholder-ar][data-placeholder-en]').forEach((el) => {
+      el.placeholder = el.getAttribute(isEn ? 'data-placeholder-en' : 'data-placeholder-ar');
+    });
 
-    const animateFollower = () => {
-      fX += (mouseX - fX) * 0.12;
-      fY += (mouseY - fY) * 0.12;
-      cursorFollower.style.transform = `translate3d(${fX}px, ${fY}px, 0) translate(-50%,-50%)`;
-      requestAnimationFrame(animateFollower);
-    };
+    document.querySelectorAll('.lang-toggle-label').forEach((el) => {
+      el.textContent = isEn ? 'AR' : 'EN';
+    });
 
-    window.addEventListener('mousemove', moveCursor, { passive: true });
-    animateFollower();
+    // Re-run calculators in active language if visible
+    if (document.getElementById('calc-area')) calculateScheduling(false);
+    if (document.getElementById('soil-test-result') && !document.getElementById('soil-test-result').classList.contains('hidden')) {
+      calculateSoilTest(false);
+    }
+  }
 
-    document.querySelectorAll('a, button, input, textarea, select, [role="button"]').forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  document.querySelectorAll('#lang-toggle, #lang-toggle-mobile').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+  });
+
+  applyLanguage(currentLang);
+
+  /* ── 4. MOBILE MENU & ACTIVE NAV ───────────────────────── */
+  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  const setMenuOpen = (open) => {
+    if (!mobileMenu || !mobileToggle) return;
+    menuOpen = open;
+    mobileMenu.classList.toggle('hidden', !open);
+    const iconMenu = mobileToggle.querySelector('[data-lucide="menu"]');
+    const iconX = mobileToggle.querySelector('[data-lucide="x"]');
+    iconMenu?.classList.toggle('hidden', open);
+    iconX?.classList.toggle('hidden', !open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+  };
+
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', () => setMenuOpen(!menuOpen));
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
     });
   }
 
-  /* ══════════════════════════════════════════════════
-     6. PAGE TRANSITIONS
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('a[href]').forEach(link => {
-    if (
-      link.hostname === window.location.hostname &&
-      !link.hash &&
-      link.target !== '_blank' &&
-      !link.getAttribute('download') &&
-      !link.href.startsWith('mailto:') &&
-      !link.href.startsWith('tel:') &&
-      !link.href.startsWith('javascript:')
-    ) {
-      link.addEventListener('click', (e) => {
-        const target = link.href;
-        if (!target || target === window.location.href) return;
-        e.preventDefault();
-        document.body.classList.add('fade-out');
-        setTimeout(() => { window.location.href = target; }, 260);
-      });
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (href === currentFile || (currentFile === '' && href === 'index.html')) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
     }
   });
 
-  /* ══════════════════════════════════════════════════
-     7. MOBILE MENU
-  ══════════════════════════════════════════════════ */
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (mobileToggle && mobileMenu) {
-    const iconMenu = mobileToggle.querySelector('[data-lucide="menu"]');
-    const iconX = mobileToggle.querySelector('[data-lucide="x"]');
-    let menuOpen = false;
-
-    const toggleMenu = (forceClose = false) => {
-      menuOpen = forceClose ? false : !menuOpen;
-      mobileMenu.style.maxHeight = menuOpen ? mobileMenu.scrollHeight + 'px' : '0px';
-      mobileMenu.style.opacity = menuOpen ? '1' : '0';
-      iconMenu?.classList.toggle('hidden', menuOpen);
-      iconX?.classList.toggle('hidden', !menuOpen);
-    };
-
-    mobileToggle.addEventListener('click', () => toggleMenu());
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(true)));
-
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      if (a.getAttribute('href') === path) a.classList.add('active');
-    });
-  }
-
-  // Desktop active link
-  const desktopPath = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-link-item').forEach(a => {
-    if (a.getAttribute('href') === desktopPath) a.classList.add('active');
-  });
-
-  /* ══════════════════════════════════════════════════
-     8. SCROLL LOGIC (Progress + Navbar + Parallax)
-  ══════════════════════════════════════════════════ */
-  const navbar = document.getElementById('navbar');
+  /* ── 5. SCROLL PROGRESS & BACK TO TOP ──────────────────── */
   const scrollBar = document.getElementById('scroll-progress');
-  const quickNav = document.querySelector('.quick-nav');
-  let ticking = false;
+  const readingBar = document.getElementById('reading-progress');
+  let scrollTicking = false;
 
   window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
+    if (scrollTicking) return;
+    scrollTicking = true;
     requestAnimationFrame(() => {
       const sy = window.scrollY;
-      const totalH = document.documentElement.scrollHeight - window.innerHeight;
-
-      if (navbar) navbar.classList.toggle('nav-scrolled', sy > 20);
-      if (scrollBar) scrollBar.style.width = `${(sy / totalH) * 100}%`;
-
-      // Quick nav visibility
-      if (quickNav) quickNav.classList.toggle('visible', sy > 400);
-
-      // Subtle parallax on blobs
-      document.querySelectorAll('.blob').forEach((b, i) => {
-        const spd = (i + 1) * 0.04;
-        b.style.transform = `translate3d(0, ${sy * spd}px, 0)`;
-      });
-
-      ticking = false;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (sy / docH) * 100));
+      if (scrollBar) scrollBar.style.width = `${pct}%`;
+      if (readingBar) readingBar.style.width = `${pct}%`;
+      scrollTicking = false;
     });
   }, { passive: true });
 
-  /* ══════════════════════════════════════════════════
-     9. REVEAL ANIMATIONS (Intersection Observer)
-  ══════════════════════════════════════════════════ */
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const delay = parseFloat(el.style.transitionDelay || el.dataset.delay || 0);
-        setTimeout(() => {
-          el.classList.add('revealed');
-          el.style.willChange = 'auto';
-        }, delay * 1000);
-        revealObs.unobserve(el);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-
-  document.querySelectorAll('.reveal-y, .reveal-x, .reveal-scale, .reveal-left, .reveal-right').forEach(el => {
-    revealObs.observe(el);
+  document.getElementById('scroll-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  /* ══════════════════════════════════════════════════
-     10. ANIMATED COUNTERS
-  ══════════════════════════════════════════════════ */
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const rawText = el.dataset.target || el.innerText;
-      const hasPlus = rawText.includes('+');
-      const hasPercent = rawText.includes('%');
-      const target = parseInt(rawText.replace(/\D/g, ''), 10);
-      if (isNaN(target)) return;
+  /* ── 6. REVEAL OBSERVER ────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    revealEls.forEach((el) => obs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  }
 
-      const suffix = hasPlus ? '+' : hasPercent ? '%' : '';
-      const duration = 1800;
-      const start = performance.now();
-
-      const update = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (p < 1) requestAnimationFrame(update);
-      };
-      requestAnimationFrame(update);
-      counterObs.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.stat-number').forEach(el => counterObs.observe(el));
-
-  /* ══════════════════════════════════════════════════
-     11. SKILL BAR ANIMATION
-  ══════════════════════════════════════════════════ */
-  const skillObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const fill = entry.target.querySelector('.skill-bar-fill');
-      if (fill) {
-        setTimeout(() => {
-          fill.style.width = fill.dataset.width || '0%';
-        }, 200);
-      }
-      skillObs.unobserve(entry.target);
-    });
-  }, { threshold: 0.3 });
-
-  document.querySelectorAll('.skill-item').forEach(el => skillObs.observe(el));
-
-  /* ══════════════════════════════════════════════════
-     12. CARD TILT EFFECT (3D Hover)
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      const rx = ((y - cy) / cy) * 6;
-      const ry = ((x - cx) / cx) * -6;
-      card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+  /* ── 7. TAB SWITCHERS (Lab & Blueprints) ───────────────── */
+  document.querySelectorAll('[data-tab-group]').forEach((group) => {
+    const buttons = group.querySelectorAll('.tab-btn[data-target]');
+    const panes = group.querySelectorAll('.tab-pane');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        panes.forEach((p) => {
+          p.classList.toggle('hidden', p.id !== targetId);
+        });
+      });
     });
   });
 
-  /* ══════════════════════════════════════════════════
-     13. RIPPLE EFFECT
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('.btn-primary, .btn-secondary, button.ripple-btn').forEach(btn => {
-    btn.style.position = 'relative';
-    btn.style.overflow = 'hidden';
-    btn.addEventListener('mousedown', (e) => {
-      const r = document.createElement('span');
-      r.className = 'ripple';
-      const size = Math.max(btn.offsetWidth, btn.offsetHeight);
-      const rect = btn.getBoundingClientRect();
-      r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;position:absolute;border-radius:50%;pointer-events:none;`;
-      btn.appendChild(r);
-      r.addEventListener('animationend', () => r.remove());
+  /* ── 8. PROJECT FILTER (Portfolio / Home) ──────────────── */
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const btns = group.querySelectorAll('[data-filter]');
+    const cards = group.querySelectorAll('[data-category]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
     });
   });
 
-  /* ══════════════════════════════════════════════════
-     14. LAZY IMAGE LOADING
-  ══════════════════════════════════════════════════ */
-  const imgObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        if (img.dataset.src) img.src = img.dataset.src;
-        img.classList.add('loaded');
-        imgObs.unobserve(img);
+  /* ── 9. FAO-56 IRRIGATION SCHEDULING CALCULATOR ────────── */
+  const etoRegionEl = document.getElementById('eto-region');
+  const etoCustomEl = document.getElementById('eto-custom');
+  const calcCropEl = document.getElementById('calc-crop');
+  const calcSoilEl = document.getElementById('calc-soil');
+  const calcAreaEl = document.getElementById('calc-area');
+  const calcUnitEl = document.getElementById('calc-unit');
+  const calcBtnEl = document.getElementById('calc-schedule-btn');
+
+  // Soil hydraulic params: TAW (mm/m), MAD (fraction), dripEff, floodEff
+  const SOIL_PARAMS = {
+    sand: { taw: 85, mad: 0.50, dripEff: 0.90, floodEff: 0.50 },
+    loam: { taw: 145, mad: 0.50, dripEff: 0.92, floodEff: 0.60 },
+    clay: { taw: 185, mad: 0.45, dripEff: 0.90, floodEff: 0.65 },
+  };
+
+  // Crop params: Kc, Zr (root depth in meters)
+  const CROP_PARAMS = {
+    turf: { kc: 0.85, zr: 0.30 },
+    veg: { kc: 1.15, zr: 0.60 },
+    field: { kc: 1.15, zr: 1.00 },
+    fruit: { kc: 0.75, zr: 1.20 },
+  };
+
+  if (etoRegionEl && etoCustomEl) {
+    etoRegionEl.addEventListener('change', () => {
+      etoCustomEl.value = etoRegionEl.value;
+      calculateScheduling(false);
+    });
+  }
+
+  function calculateScheduling(scrollToResult = false) {
+    if (!calcAreaEl || !etoCustomEl || !calcCropEl || !calcSoilEl) return;
+
+    const areaRaw = parseFloat(calcAreaEl.value);
+    const eto = parseFloat(etoCustomEl.value);
+    if (!areaRaw || areaRaw <= 0 || !eto || eto <= 0) {
+      if (scrollToResult) {
+        calcAreaEl.focus();
+        showToast(currentLang === 'en' ? 'Please enter valid positive numbers' : 'يرجى إدخال أرقام صحيحة أكبر من صفر');
+      }
+      return;
+    }
+
+    const crop = CROP_PARAMS[calcCropEl.value] || CROP_PARAMS.turf;
+    const soil = SOIL_PARAMS[calcSoilEl.value] || SOIL_PARAMS.sand;
+    const isFeddan = calcUnitEl ? calcUnitEl.value === 'feddan' : false;
+    const areaM2 = isFeddan ? areaRaw * 4200 : areaRaw;
+
+    // FAO-56 Core Equations
+    const etc = eto * crop.kc; // mm/day
+    const netDepthMm = soil.taw * crop.zr * soil.mad; // mm
+    const intervalDays = Math.max(1, Math.round(netDepthMm / etc));
+    const dailyLiters = Math.round((etc * areaM2) / soil.dripEff);
+    const dailyM3 = +(dailyLiters / 1000).toFixed(2);
+    const traditionalAnnualM3 = (etc * areaM2 * 365) / (1000 * soil.floodEff);
+    const modernAnnualM3 = (dailyM3 * 365);
+    const savedAnnualM3 = Math.max(0, Math.round(traditionalAnnualM3 - modernAnnualM3));
+    const savedPct = Math.round((1 - soil.floodEff / soil.dripEff) * 100);
+
+    const locale = currentLang === 'en' ? 'en-US' : 'ar-EG';
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setVal('res-etc', `${etc.toFixed(2)} mm/d`);
+    setVal('res-depth', `${netDepthMm.toFixed(1)} mm`);
+    setVal('res-interval', currentLang === 'en' ? `${intervalDays} days` : `${intervalDays} يوم`);
+    setVal('res-liters', `${dailyLiters.toLocaleString(locale)} L/d`);
+    setVal('res-m3', `${dailyM3.toLocaleString(locale)} m³/d`);
+    setVal('res-saved', `${savedAnnualM3.toLocaleString(locale)} m³ (${savedPct}%)`);
+
+    const resultBox = document.getElementById('calc-result');
+    resultBox?.classList.remove('hidden');
+    if (scrollToResult && window.innerWidth < 768) {
+      resultBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  [etoCustomEl, calcCropEl, calcSoilEl, calcAreaEl, calcUnitEl].forEach((el) => {
+    el?.addEventListener('input', () => calculateScheduling(false));
+    el?.addEventListener('change', () => calculateScheduling(false));
+  });
+  calcBtnEl?.addEventListener('click', () => calculateScheduling(true));
+  if (calcAreaEl) calculateScheduling(false);
+
+  /* ── 10. SOIL & WATER SALINITY (EC) INTERPRETER ────────── */
+  const soilBtn = document.getElementById('calc-soil-btn');
+
+  function calculateSoilTest(scroll = true) {
+    const ecEl = document.getElementById('soil-ec-input');
+    const soilTypeEl = document.getElementById('soil-type-select');
+    const cropSensEl = document.getElementById('crop-sens-select');
+    const resDiv = document.getElementById('soil-test-result');
+    if (!ecEl || !resDiv) return;
+
+    const ec = parseFloat(ecEl.value);
+    if (isNaN(ec) || ec <= 0) {
+      if (scroll) {
+        ecEl.focus();
+        showToast(currentLang === 'en' ? 'Enter a valid EC value (> 0)' : 'أدخل قيمة EC صحيحة أكبر من صفر');
+      }
+      return;
+    }
+
+    const soilType = soilTypeEl?.value || 'sand';
+    const sens = cropSensEl?.value || 'medium';
+    const ppm = Math.round(ec * 640);
+
+    // FAO-29 Leaching Requirement estimate: LR = ECw / (5*ECe - ECw)
+    const eceThreshold = sens === 'sensitive' ? 1.5 : sens === 'tolerant' ? 4.5 : 2.5;
+    const denom = Math.max(0.5, 5 * eceThreshold - ec);
+    let lr = Math.round((ec / denom) * 100);
+    if (soilType === 'clay') lr += 4;
+    if (soilType === 'sand') lr = Math.max(5, lr - 2);
+    lr = Math.min(45, Math.max(5, lr));
+
+    const isEn = currentLang === 'en';
+    let status, advice, crops;
+
+    if (ec <= 1.2) {
+      status = isEn ? 'Low Salinity — Excellent Quality' : 'ملوحة منخفضة — جودة ممتازة للري';
+      advice = isEn
+        ? 'Safe for direct drip irrigation. Apply standard leaching fraction and balanced NPK fertigation.'
+        : 'مناسبة جداً للري بالتنقيط المباشر مع برنامج تسميد متوازن واحتياج غسلي وقائي بسيط.';
+      crops = isEn
+        ? ['Strawberry & Vegetables', 'Ornamental Turf & Landscape', 'Citrus & Mango']
+        : ['الفراولة والخضروات الحساسة', 'النجيل واللاندسكيب', 'الموالح والمانجو'];
+    } else if (ec <= 2.8) {
+      status = isEn ? 'Moderate Salinity — Managed Leaching Needed' : 'ملوحة متوسطة — تتطلب إدارة غسلية';
+      advice = isEn
+        ? `Apply ${lr}% leaching fraction in ${soilType} soil, avoid foliar sprinkling during midday heat, and use PC emitters.`
+        : `تتطلب زيادة مائية غسلية بنسبة ${lr}% حسب قوام التربة، مع استخدام نقاطات تعويضية للضغط وتجنب الرش وقت الذروة.`;
+      crops = isEn
+        ? ['Tomato & Wheat', 'Pomegranate & Olive', 'Salt-tolerant Shrubs']
+        : ['الطماطم والقمح والذرة', 'الرمان والزيتون', 'شجيرات اللاندسكيب المتحملة'];
+    } else {
+      status = isEn ? 'High Salinity — Specialized Design & Drainage' : 'ملوحة مرتفعة — تتطلب تصميم ومعالجة خاصة';
+      advice = isEn
+        ? `Requires ${lr}% leaching fraction, high-frequency pulse drip irrigation, subsurface drainage check, and gypsum/humic amendments.`
+        : `تتطلب ${lr}% احتياج غسلي، ري نبضي متكرر بالتنقيط، مراجعة الصرف، وإضافة محسنات التربة (جبس زراعي / هيوميك).`;
+      crops = isEn
+        ? ['Date Palm & Olive', 'Barley & Alfalfa', 'Jojoba & Bermudagrass']
+        : ['النخيل والزيتون', 'الشعير والبرسيم الحجازي', 'النجيل الباسبالوم والجوجوبا'];
+    }
+
+    const statusEl = document.getElementById('soil-status-text');
+    const lrEl = document.getElementById('soil-lr-value');
+    const ppmEl = document.getElementById('soil-ppm-value');
+    const adviceEl = document.getElementById('soil-advice-text');
+    const cropsEl = document.getElementById('soil-crops-list');
+
+    if (statusEl) statusEl.textContent = status;
+    if (lrEl) lrEl.textContent = isEn ? `${lr}% extra water` : `${lr}% مياه إضافية`;
+    if (ppmEl) ppmEl.textContent = `${ppm.toLocaleString(isEn ? 'en-US' : 'ar-EG')} PPM`;
+    if (adviceEl) adviceEl.textContent = advice;
+    if (cropsEl) {
+      cropsEl.innerHTML = crops
+        .map((c) => `<li class="flex items-center gap-2 text-xs text-muted-foreground"><span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span><span>${c}</span></li>`)
+        .join('');
+    }
+
+    resDiv.classList.remove('hidden');
+    if (scroll && window.innerWidth < 768) {
+      resDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  soilBtn?.addEventListener('click', () => calculateSoilTest(true));
+
+  /* ── 11. SMART IRRIGATION ADVISOR ──────────────────────── */
+  const advisorState = { type: '', goal: '', source: '' };
+  const quizOptions = document.querySelectorAll('.quiz-option');
+
+  function renderAdvisorResult() {
+    const resultCard = document.getElementById('advisor-result');
+    if (!resultCard) return;
+    const isEn = currentLang === 'en';
+    const titleEl = document.getElementById('advisor-rec-title');
+    const descEl = document.getElementById('advisor-rec-desc');
+    const specsEl = document.getElementById('advisor-rec-specs');
+    const waBtn = document.getElementById('advisor-wa-btn');
+
+    let title = isEn ? 'Integrated Smart Drip Irrigation System' : 'نظام ري بالتنقيط الذكي المتكامل';
+    let desc = isEn
+      ? 'Precision hydraulic network using 16 mm GR drip tubing and pressure-compensating zones.'
+      : 'شبكة هيدروليكية دقيقة بخراطيم GR 16 مم ومناطق تحكم مستقلة لأعلى كفاءة توزيع.';
+    let specs = isEn
+      ? ['16 mm GR PC drip laterals & PVC/HDPE mainlines', '2-wire solenoid valves (Rain Bird / Hunter ICD)', 'Hydro-testing & FAO-56 irrigation schedule']
+      : ['خطوط تنقيط GR 16 مم مع خطوط رئيسية PVC/HDPE', 'محابس كهرومغناطيسية ونظام تحكم 2-wire', 'اختبار ضغط هيدروليكي وجدول ري FAO-56'];
+
+    if (advisorState.type === 'commercial' || (advisorState.type === 'villa' && advisorState.goal === 'automation')) {
+      title = isEn ? 'Automated Landscape Pop-Up & Drip Hybrid' : 'نظام لاندسكيب أوتوماتيك (رش غاطس + تنقيط)';
+      desc = isEn
+        ? 'Designed for residential compounds and landscapes with Rain Bird ESP-LX-IVM / Hunter decoders.'
+        : 'مصمم للكمبوندات والحدائق السكنية مع رشاشات غاطسة ولوحات تحكم ذكية ونظام ديكودر.';
+      specs = isEn
+        ? ['Head-to-head pop-up sprinklers + GR drip beds', 'Rain Bird ESP-LX-IVM Pro / Hunter ICD controller', 'Solvent welding & butt fusion joints tested to spec']
+        : ['رشاشات غاطسة متداخلة + شبكات تنقيط للأحواض', 'لوحات تحكم Rain Bird ESP-LX-IVM Pro / Hunter ICD', 'لحامات سولفنت ولحام حراري مطابقة للمواصفات'];
+    } else if (advisorState.type === 'farm') {
+      title = isEn ? 'High-Efficiency Agricultural Drip & Fertigation' : 'شبكة ري زراعية موفرة للمياه + تسميد';
+      desc = isEn
+        ? 'Engineered for productive farms with dual filtration, pressure balancing, and crop-stage scheduling.'
+        : 'منظومة للمزارع الإنتاجية تدمج الفلترة الثنائية والتسميد وجدولة الري حسب مراحل المحصول.';
+      specs = isEn
+        ? ['HDPE/UPVC mainlines with hydro-tested manifolds', 'Dual filtration (Sand/Disc) + Venturi fertigation', 'FAO-56 ETo & Kc seasonal water budget']
+        : ['خطوط رئيسية عالية التحمل ومختبرة هيدروليكياً', 'وحدة فلترة ثنائية + نظام تسميد فينتوري', 'ميزانية مائية موسمية بمعادلات FAO-56'];
+    }
+
+    if (titleEl) titleEl.textContent = title;
+    if (descEl) descEl.textContent = desc;
+    if (specsEl) {
+      specsEl.innerHTML = specs
+        .map((s) => `<li class="flex items-center gap-2 text-xs text-muted-foreground"><span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span><span>${s}</span></li>`)
+        .join('');
+    }
+    if (waBtn) {
+      const msg = isEn
+        ? `Hello Eng. Ahmed, I used your Irrigation Advisor (${advisorState.type}, goal: ${advisorState.goal}, source: ${advisorState.source}). Let's discuss my project.`
+        : `أهلاً مهندس أحمد، استخدمت مستشار الري في موقعك (المشروع: ${advisorState.type}، الهدف: ${advisorState.goal}، المصدر: ${advisorState.source}) وأود التواصل للتصميم أو التنفيذ.`;
+      waBtn.href = `https://wa.me/201062756257?text=${encodeURIComponent(msg)}`;
+    }
+    resultCard.classList.remove('hidden');
+  }
+
+  quizOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const step = opt.dataset.step;
+      const val = opt.dataset.value;
+      const parent = opt.closest('.quiz-step');
+      parent?.querySelectorAll('.quiz-option').forEach((o) => o.classList.remove('active'));
+      opt.classList.add('active');
+      if (step === '1') advisorState.type = val;
+      if (step === '2') advisorState.goal = val;
+      if (step === '3') advisorState.source = val;
+      if (advisorState.type && advisorState.goal && advisorState.source) {
+        renderAdvisorResult();
       }
     });
-  }, { rootMargin: '200px' });
+  });
 
-  document.querySelectorAll('img').forEach(img => imgObs.observe(img));
-
-  /* ══════════════════════════════════════════════════
-     15. COMPARISON SLIDER (Portfolio)
-  ══════════════════════════════════════════════════ */
+  /* ── 12. COMPARISON SLIDER (RTL/LTR safe) ──────────────── */
   const compContainer = document.getElementById('comparison-container');
   if (compContainer) {
     const afterImg = document.getElementById('after-image');
     const handle = document.getElementById('slider-handle');
-    const isRTL = document.documentElement.dir === 'rtl';
     let dragging = false;
 
-    const update = (clientX) => {
-      const r = compContainer.getBoundingClientRect();
-      const pct = Math.max(0, Math.min((clientX - r.left) / r.width, 1)) * 100;
-      afterImg.style.clipPath = isRTL ? `inset(0 0 0 ${pct}%)` : `inset(0 ${100 - pct}% 0 0)`;
-      handle.style.left = `${pct}%`;
+    const updateSlider = (clientX) => {
+      const rect = compContainer.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      if (afterImg) afterImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      if (handle) handle.style.left = `${pct}%`;
     };
 
-    compContainer.addEventListener('mousedown', (e) => { dragging = true; update(e.clientX); });
-    compContainer.addEventListener('touchstart', (e) => { dragging = true; update(e.touches[0].clientX); }, { passive: true });
-    window.addEventListener('mousemove', (e) => { if (dragging) update(e.clientX); });
-    window.addEventListener('touchmove', (e) => { if (dragging) update(e.touches[0].clientX); }, { passive: true });
-    window.addEventListener('mouseup', () => { dragging = false; });
-    window.addEventListener('touchend', () => { dragging = false; });
+    compContainer.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      compContainer.setPointerCapture?.(e.pointerId);
+      updateSlider(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragging) updateSlider(e.clientX);
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+    });
   }
 
-  /* ══════════════════════════════════════════════════
-     16. CONTACT FORM (with security honeypot)
-  ══════════════════════════════════════════════════ */
+  /* ── 13. NETWORKING TOOLS: COPY EMAIL / SHARE / VCARD ──── */
+  document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = 'ahmedmoparkjop@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(currentLang === 'en' ? 'Email copied: ahmedmoparkjop@gmail.com' : 'تم نسخ البريد الإلكتروني: ahmedmoparkjop@gmail.com');
+      } catch {
+        showToast(email);
+      }
+    });
+  });
+
+  document.querySelectorAll('.copy-link-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        showToast(currentLang === 'en' ? 'Portfolio link copied!' : 'تم نسخ رابط البورتفوليو!');
+      } catch {
+        showToast(currentLang === 'en' ? 'Link ready to share' : 'الرابط جاهز للمشاركة');
+      }
+    });
+  });
+
+  document.querySelectorAll('.download-vcard-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Mobarak;Ahmed;Mohamed;;Eng.',
+        'FN:Eng. Ahmed Mohamed Mobarak',
+        'TITLE:Landscape & Irrigation Site Engineer',
+        'TEL;TYPE=CELL:+201062756257',
+        'EMAIL;TYPE=INTERNET:ahmedmoparkjop@gmail.com',
+        'ADR;TYPE=HOME:;;Ashmoun;Menoufia;;Egypt',
+        'URL:https://ahmed-mobarak.netlify.app',
+        'NOTE:LinkedIn: https://www.linkedin.com/in/ahmed-mobarak-eng | Landscape & Agricultural Irrigation',
+        'END:VCARD',
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ahmed_Mobarak_Engineer.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(currentLang === 'en' ? 'Contact card (.vcf) downloaded!' : 'تم تحميل بطاقة التواصل (.vcf) بنجاح!');
+    });
+  });
+
+  /* ── 14. FAQ ACCORDION ─────────────────────────────────── */
+  document.querySelectorAll('.faq-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      content?.classList.toggle('hidden');
+      icon?.classList.toggle('rotate-180');
+    });
+  });
+
+  /* ── 15. PRINT CV BUTTON (CSP-safe, no inline onclick) ─── */
+  document.querySelectorAll('.print-cv-btn').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+
+  /* ── 16. NETLIFY CONTACT & NEWSLETTER FORMS ────────────── */
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    let submissionTimeout;
     let lastSubmit = 0;
-
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      if (!btn) return;
-
-      // Rate limit: 10 second cooldown
-      if (Date.now() - lastSubmit < 10000) return;
+      if (Date.now() - lastSubmit < 6000) return;
       lastSubmit = Date.now();
 
-      const span = btn.querySelector('span');
-      const origHTML = btn.innerHTML;
-
-      if (submissionTimeout) clearTimeout(submissionTimeout);
-      btn.disabled = true;
-      btn.style.opacity = '0.7';
-      if (span) span.textContent = 'جاري الإرسال...';
+      const btn = document.getElementById('submit-btn');
+      const label = btn?.querySelector('.btn-label');
+      const origText = label?.textContent || '';
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...';
 
       try {
         const formData = new FormData(contactForm);
-        // Sanitize inputs client-side
-        for (const [key, val] of formData.entries()) {
-          if (typeof val === 'string') {
-            formData.set(key, val.replace(/<[^>]*>/g, '').trim());
-          }
-        }
-
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(formData).toString(),
         });
-        if (res.ok) {
-          btn.classList.add('!bg-green-500');
-          if (span) span.textContent = '✓ تم الإرسال بنجاح';
-          contactForm.reset();
-        } else throw new Error();
+        if (!res.ok) throw new Error('Network error');
+        contactForm.reset();
+        showToast(currentLang === 'en' ? 'Message sent successfully!' : 'تم إرسال رسالتك بنجاح!');
       } catch {
-        if (span) span.textContent = '✗ خطأ في الإرسال';
+        showToast(currentLang === 'en' ? 'Direct send unavailable locally — use WhatsApp or Email!' : 'تعذر الإرسال التلقائي — تواصل عبر واتساب أو البريد مباشرة!');
       } finally {
-        submissionTimeout = setTimeout(() => {
-          btn.disabled = false;
-          btn.style.opacity = '1';
-          btn.innerHTML = origHTML;
-          btn.classList.remove('!bg-green-500');
-          if (window.lucide) lucide.createIcons();
-        }, 4000);
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = origText;
       }
     });
   }
 
-  /* ══════════════════════════════════════════════════
-     17. SCROLL TO TOP
-  ══════════════════════════════════════════════════ */
-  const stt = document.getElementById('scroll-to-top');
-  if (stt) stt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* ══════════════════════════════════════════════════
-     18. MAGNETIC BUTTONS
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('.magnetic').forEach(el => {
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const dx = e.clientX - (rect.left + rect.width / 2);
-      const dy = e.clientY - (rect.top + rect.height / 2);
-      el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.25}px)`;
-    });
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = 'translate(0,0)';
-    });
-  });
-
-  /* ══════════════════════════════════════════════════
-     19. TOOL CARDS HOVER GLOW
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('.tool-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--gx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--gy', `${e.clientY - r.top}px`);
-    });
-  });
-
-  /* ══════════════════════════════════════════════════
-     20. KEYBOARD NAVIGATION
-  ══════════════════════════════════════════════════ */
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+  document.querySelectorAll('.newsletter-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      document.querySelector('[href="contact.html"]')?.click();
-    }
-    if (e.key === 'Escape') {
-      const mm = document.getElementById('mobile-menu');
-      if (mm && mm.style.maxHeight !== '0px') {
-        document.getElementById('mobile-menu-toggle')?.click();
+      const input = form.querySelector('input[type="email"]');
+      if (!input?.value) return;
+      try {
+        const formData = new FormData(form);
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString(),
+        });
+      } catch {
+        // graceful fallback
       }
-    }
-  });
-
-  /* ══════════════════════════════════════════════════
-     21. SECURITY: Disable form autocomplete on sensitive fields
-  ══════════════════════════════════════════════════ */
-  document.querySelectorAll('input[name="bot-field"]').forEach(el => {
-    el.setAttribute('tabindex', '-1');
-    el.setAttribute('autocomplete', 'off');
-  });
-
-  // Block right-click on images (optional light protection)
-  document.querySelectorAll('img').forEach(img => {
-    img.addEventListener('contextmenu', (e) => e.preventDefault());
-  });
-
-  /* ══════════════════════════════════════════════════
-     22. WATER DROPLETS CANVAS ANIMATION (Irrigation theme)
-         - Pauses when hero section not visible (perf)
-         - Reduces particles on mobile
-         - Debounced resize
-  ══════════════════════════════════════════════════ */
-  const canvas = document.getElementById('water-droplets-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
-    let width = canvas.width = canvas.offsetWidth;
-    let height = canvas.height = canvas.offsetHeight;
-    let animating = true;
-    let rafId = null;
-
-    // Debounced resize
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-      }, 150);
-    }, { passive: true });
-
-    // Pause when page hidden (battery saving)
-    document.addEventListener('visibilitychange', () => {
-      animating = !document.hidden;
-      if (animating && !rafId) animate();
-    });
-
-    // Fewer particles on mobile for performance
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const maxParticles = isMobile ? 25 : 50;
-
-    class Droplet {
-      constructor() {
-        this.reset();
-        this.y = Math.random() * height;
-      }
-      reset() {
-        this.x = Math.random() * width;
-        this.y = -20;
-        this.r = Math.random() * 1.5 + 0.5;
-        this.speed = Math.random() * 1.2 + 0.6;
-        this.opacity = Math.random() * 0.35 + 0.15;
-      }
-      update() {
-        this.y += this.speed;
-        if (!isMobile) {
-          // Mouse interaction only on desktop
-          const dx = mouseX - this.x;
-          const dy = mouseY - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120 && dist > 0) {
-            const force = (120 - dist) / 120;
-            this.x -= (dx / dist) * force * 1.5;
-          }
-        }
-        if (this.y > height) this.reset();
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(111,168,118,${this.opacity})`;
-        ctx.fill();
-      }
-    }
-
-    const particles = [];
-    for (let i = 0; i < maxParticles; i++) particles.push(new Droplet());
-
-    // Mouse ripples
-    const ripples = [];
-    class Ripple {
-      constructor(x, y) {
-        this.x = x; this.y = y;
-        this.r = 2;
-        this.maxR = Math.random() * 25 + 15;
-        this.speed = Math.random() * 0.6 + 0.6;
-        this.opacity = 0.5;
-      }
-      update() {
-        this.r += this.speed;
-        this.opacity = 1 - (this.r / this.maxR);
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(42,84,37,${this.opacity * 0.3})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-
-    if (!isMobile) {
-      let lastRippleTime = 0;
-      const heroSection = document.getElementById('home');
-      if (heroSection) {
-        heroSection.addEventListener('mousemove', (e) => {
-          const now = performance.now();
-          if (now - lastRippleTime > 200) {
-            const rect = canvas.getBoundingClientRect();
-            ripples.push(new Ripple(e.clientX - rect.left, e.clientY - rect.top));
-            lastRippleTime = now;
-          }
-        }, { passive: true });
-      }
-    }
-
-    // Pause animation when hero not in view (IntersectionObserver)
-    const heroEl = document.getElementById('home');
-    if (heroEl) {
-      const heroObs = new IntersectionObserver((entries) => {
-        animating = entries[0].isIntersecting;
-        if (animating && !rafId) animate();
-      }, { threshold: 0 });
-      heroObs.observe(heroEl);
-    }
-
-    function animate() {
-      if (!animating) { rafId = null; return; }
-      rafId = requestAnimationFrame(animate);
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
-        r.update();
-        if (r.opacity <= 0 || r.r >= r.maxR) ripples.splice(i, 1);
-        else r.draw();
-      }
-    }
-    animate();
-  }
-
-  /* ══════════════════════════════════════════════════
-     23. CSP EVENT BINDINGS & COMPATIBILITY
-  ══════════════════════════════════════════════════ */
-  // Home page Scroll Hint
-  const scrollHint = document.getElementById('scroll-hint-btn');
-  if (scrollHint) {
-    scrollHint.addEventListener('click', () => {
-      document.getElementById('home')?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  // Water Savings Calculator Button
-  const calcBtn = document.getElementById('calc-savings-btn');
-  if (calcBtn) {
-    calcBtn.addEventListener('click', calculateSavings);
-  }
-
-  // FAQ Accordion Buttons (Services Page)
-  const faqButtons = document.querySelectorAll('.faq-toggle-btn');
-  faqButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const content = btn.nextElementSibling;
-      const icon = btn.querySelector('.icon');
-      if (content) content.classList.toggle('hidden');
-      if (icon) icon.classList.toggle('rotate-180');
+      form.reset();
+      showToast(currentLang === 'en' ? 'Subscribed! Follow LinkedIn & Telegram too.' : 'تم تسجيل بريدك! انضم أيضاً لقناة التليجرام وLinkedIn.');
     });
   });
-
-  // Global Image Load Error Handler (Fail-safe for missing assets)
-  window.addEventListener('error', (e) => {
-    if (e.target && e.target.tagName === 'IMG') {
-      const parent = e.target.parentElement;
-      if (parent && (e.target.src.includes('article1-cover') || e.target.src.includes('article2-cover'))) {
-        parent.style.display = 'none';
-      }
-    }
-  }, true);
-
-}); // end DOMContentLoaded
-
-/* ══════════════════════════════════════════════════
-   WATER SAVINGS CALCULATOR
-══════════════════════════════════════════════════ */
-function calculateSavings() {
-  const areaEl = document.getElementById('area-input');
-  const cropEl = document.getElementById('crop-select');
-  const resultDiv = document.getElementById('calc-result');
-  const savingsSpan = document.getElementById('savings-value');
-  const percentSpan = document.getElementById('savings-percent');
-  const costSpan = document.getElementById('savings-cost');
-
-  const area = parseFloat(areaEl?.value);
-  const cropNeed = parseInt(cropEl?.value, 10);
-
-  if (!area || area <= 0 || area > 100000) {
-    areaEl?.focus();
-    areaEl?.classList.add('!border-red-500');
-    setTimeout(() => areaEl?.classList.remove('!border-red-500'), 2000);
-    return;
-  }
-
-  const saved = Math.round(area * cropNeed * 0.4);
-  const percent = 40;
-  const costSaved = Math.round(saved * 0.85);
-
-  resultDiv?.classList.remove('hidden');
-
-  const animateNum = (el, target, suffix = '') => {
-    if (!el) return;
-    const duration = 1600;
-    const start = performance.now();
-    const update = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target).toLocaleString('ar-EG') + suffix;
-      if (p < 1) requestAnimationFrame(update);
-    };
-    requestAnimationFrame(update);
-  };
-
-  animateNum(savingsSpan, saved, ' م³');
-  animateNum(percentSpan, percent, '%');
-  animateNum(costSpan, costSaved, ' جنيه');
-
-  if (window.innerWidth < 768) {
-    resultDiv?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-}
+});

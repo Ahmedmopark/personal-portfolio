@@ -2,31 +2,28 @@ module.exports = {
   darkMode: 'class',
   content: [
     "./*.html",
-    "./public/**/*.html",
     "./script.js"
   ],
   theme: {
     extend: {
       colors: {
-        primary: '#2D5A27',
-        'primary-dark': '#1e3d1a',
-        'accent-green': '#79a37d',
+        primary: 'var(--primary)',
+        'primary-dark': 'var(--primary-dark)',
+        'primary-light': 'var(--primary-light)',
+        accent: 'var(--accent)',
         background: 'var(--background)',
         foreground: 'var(--foreground)',
-        card: 'var(--card)',
+        surface: 'var(--surface)',
         border: 'var(--border)',
         muted: 'var(--muted)',
         'muted-foreground': 'var(--muted-foreground)',
       },
       fontFamily: {
-        heading: ['Readex Pro', 'sans-serif'],
-        body: ['Readex Pro', 'sans-serif'],
-        serif: ['Readex Pro', 'sans-serif'],
-      },
-      animation: {
-        'bounce-slow': 'bounce 3s infinite',
+        sans: ['Readex Pro', 'system-ui', 'sans-serif'],
+        heading: ['Readex Pro', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
       }
     }
   },
   plugins: [],
-}
+};

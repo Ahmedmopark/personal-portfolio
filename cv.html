@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السيرة الذاتية (CV) | أحمد محمد مبارك</title>
+  <meta name="description" content="السيرة الذاتية الرسمية للمهندس أحمد محمد مبارك — مهندس لاندسكيب وري حدائق وزراعي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="public/tailwind.min.css">
+  <link rel="stylesheet" href="public/style.min.css?v=7.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body class="bg-background text-foreground blueprint-bg">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-nav sticky top-0 z-50 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
+        </div>
+        <span class="font-bold text-sm sm:text-base" data-ar="أحمد مبارك" data-en="Ahmed Mobarak">أحمد مبارك</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="index.html" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="nav-link" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="nav-link" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="nav-link" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="nav-link" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="nav-link active" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="nav-link" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-border bg-surface text-xs font-mono font-semibold hover:border-primary"><span class="lang-toggle-label">EN</span></button>
+        <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-border bg-surface hover:border-primary" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button type="button" class="print-cv-btn btn-solid px-4 py-2 text-xs">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span data-ar="طباعة / حفظ PDF" data-en="Print / Save PDF">طباعة / حفظ PDF</span>
+        </button>
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-lg border border-border bg-surface" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-border bg-surface px-4 py-4">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-10 md:py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <i data-lucide="file-text" class="w-4 h-4 text-primary"></i>
+          <span data-ar="نسخة محدثة ومتوافقة مع أنظمة ATS" data-en="Up-to-date ATS-friendly Resume">نسخة محدثة ومتوافقة مع أنظمة ATS</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="print-cv-btn btn-solid px-4 py-2 text-xs">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span data-ar="حفظ PDF / طباعة" data-en="Print / Save PDF">حفظ PDF / طباعة</span>
+          </button>
+          <button type="button" class="download-vcard-btn btn-outline px-4 py-2 text-xs">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span data-ar="حفظ جهة الاتصال (.vcf)" data-en="Save Contact (.vcf)">حفظ جهة الاتصال (.vcf)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CV Sheet -->
+      <article class="bento-card p-6 sm:p-10 space-y-8">
+        <!-- Header -->
+        <header class="border-b-2 border-primary pb-6 text-center space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold text-foreground">Ahmed Mohamed Mobarak</h1>
+          <p class="text-sm sm:text-base font-semibold text-primary">Landscape Engineer | Landscape & Agricultural Irrigation</p>
+          <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+            Ashmoun, Menoufia, Egypt • +20 106 275 6257 • ahmedmoparkjop@gmail.com
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 text-xs font-mono text-primary pt-1">
+            <a href="https://www.linkedin.com/in/ahmed-mobarak-eng" target="_blank" rel="noopener noreferrer" class="hover:underline">linkedin.com/in/ahmed-mobarak-eng</a>
+            <a href="https://ahmed-mobarak.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:underline">ahmed-mobarak.netlify.app</a>
+          </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="space-y-2">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="الملخص المهني" data-en="Professional Summary">الملخص المهني</h2>
+          <p class="text-sm text-muted-foreground leading-relaxed" data-ar="مهندس موقع ري وخريج علوم الأراضي والمياه (جامعة المنوفية 2026) بخبرة تنفيذية مباشرة في مشروعي Mountain View في مصر: رأس الحكمة (الساحل الشمالي) و iCity أكتوبر. متمرس في تنفيذ شبكات ري اللاندسكيب من الخطوط الرئيسية حتى خراطيم GR، شاملة الرشاشات، المحابس الكهرومغناطيسية، توصيلات اللوحات، الإشراف على العمالة، اختبارات الضغط، التقارير اليومية، وتسليم الأعمال للاستشاريين. مبني على أساس علمي قوي في علاقات التربة والمياه والنبات وحسابات FAO-56." data-en="Irrigation Site Engineer and Land & Water Sciences graduate (Menoufia University, 2026) with hands-on execution experience on two Mountain View landscape developments in Egypt: Ras El Hikma (North Coast) and iCity October. Experienced in executing landscape irrigation networks from mainlines to GR drip tubing, including sprinklers, solenoid valves and controller wiring; supervising site crews; hydro-testing; daily reporting; and handing over completed works to consultants. Built on a strong base in soil-water-plant relationships and crop water requirements (FAO-56). Seeking a site execution, technical office or irrigation design role.">
+            مهندس موقع ري وخريج علوم الأراضي والمياه (جامعة المنوفية 2026) بخبرة تنفيذية مباشرة في مشروعي Mountain View في مصر: رأس الحكمة (الساحل الشمالي) و iCity أكتوبر. متمرس في تنفيذ شبكات ري اللاندسكيب من الخطوط الرئيسية حتى خراطيم GR، شاملة الرشاشات، المحابس الكهرومغناطيسية، توصيلات اللوحات، الإشراف على العمالة، اختبارات الضغط، التقارير اليومية، وتسليم الأعمال للاستشاريين.
+          </p>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="space-y-5">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="الخبرة العملية" data-en="Work Experience">الخبرة العملية</h2>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-foreground">Site Irrigation Engineer — Mountain View iCity October</h3>
+                <p class="text-xs text-muted-foreground italic">6th of October City, Egypt</p>
+              </div>
+              <span class="text-xs font-mono text-primary font-semibold">Oct 2026 – Nov 2026</span>
+            </div>
+            <ul class="list-disc ps-5 text-xs sm:text-sm text-muted-foreground space-y-1">
+              <li>Executed landscape irrigation works from approved shop drawings: mainlines, sub-mainlines, laterals, pop-up sprinklers and GR drip tubing.</li>
+              <li>Supervised technicians, foremen and laborers through trenching, pipe alignment, jointing and hydro-testing, and submitted daily progress reports.</li>
+              <li>Coordinated with other engineering disciplines and site management to sequence irrigation works with civil and landscape activities.</li>
+              <li>Handed over completed works to Moharram Bakhoum Engineering Consultants and repaired network damage caused by construction activities.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-foreground">Site Irrigation Engineer — ASK Group (Mountain View Ras El Hikma)</h3>
+                <p class="text-xs text-muted-foreground italic">North Coast, Egypt</p>
+              </div>
+              <span class="text-xs font-mono text-primary font-semibold">Aug 2026 – Oct 2026</span>
+            </div>
+            <ul class="list-disc ps-5 text-xs sm:text-sm text-muted-foreground space-y-1">
+              <li>Executed irrigation networks end to end — mainlines, sub-mainlines, laterals, pop-up sprinklers and 16 mm GR drip tubing — translating shop drawings into field layouts.</li>
+              <li>Directed technicians, foremen and laborers across trenching, pipe alignment, jointing (solvent welding, butt fusion) and hydro-testing; checked trench depths and arranged materials per phase.</li>
+              <li>Supervised underground installation of control cables, solenoid valves and wiring, including valve-box connections, panel terminations and controller integration for automated irrigation.</li>
+              <li>Coordinated daily with site engineers and project management and prepared daily progress reports.</li>
+              <li>Led formal handovers with the mechanical and electrical consultant (Moharram Bakhoum Engineering Consultants) against project specifications.</li>
+              <li>Repaired damage caused by construction equipment and kept water reaching planted areas through troubleshooting and pressure balancing across zones.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-foreground">Agricultural & Irrigation Maintenance Worker — Al-Wadi Agricultural Development Co.</h3>
+                <p class="text-xs text-muted-foreground italic">Hyde Park, New Cairo, Egypt</p>
+              </div>
+              <span class="text-xs font-mono text-primary font-semibold">Jul 2025 – Sep 2025</span>
+            </div>
+            <ul class="list-disc ps-5 text-xs sm:text-sm text-muted-foreground space-y-1">
+              <li>Maintained and monitored landscape irrigation systems across a large-scale residential development.</li>
+              <li>Operated and inspected drip, sprinkler and surface irrigation networks to keep water distribution on target.</li>
+              <li>Resolved on-site faults including blocked emitters, broken laterals and controller malfunctions.</li>
+              <li>Worked with site engineering teams to keep irrigation cycles aligned with plant water requirements.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="space-y-2">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="التعليم" data-en="Education">التعليم</h2>
+          <div class="flex flex-wrap justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm">B.Sc. in Agriculture — Land and Water Sciences</h3>
+              <p class="text-xs text-muted-foreground italic">Faculty of Agriculture, Menoufia University — Menoufia, Egypt</p>
+              <p class="text-xs text-muted-foreground mt-1">Focus areas: soil physics, soil-water-plant relationships, crop water requirements, irrigation scheduling.</p>
+            </div>
+            <span class="text-xs font-mono text-primary font-semibold">Sep 2022 – Jul 2026</span>
+          </div>
+        </section>
+
+        <!-- Projects & Technical Content -->
+        <section class="space-y-4">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="المشاريع والمحتوى التقني" data-en="Projects & Technical Content">المشاريع والمحتوى التقني</h2>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h3 class="font-bold text-sm">Graduation Project — Phosphorus Biofertilization & Irrigation Study</h3>
+              <span class="text-xs font-mono text-primary font-semibold">2024 – 2025</span>
+            </div>
+            <ul class="list-disc ps-5 text-xs sm:text-sm text-muted-foreground space-y-1">
+              <li>Topic: effect of phosphorus-solubilizing bacteria combined with biochar on plant growth in calcareous soils.</li>
+              <li>Led all irrigation components, calculated ETo via FAO-56 Penman-Monteith, measured soil field capacity & saturation %, and managed a controlled pot irrigation system.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h3 class="font-bold text-sm">Irrigation Scheduling Calculator (Excel)</h3>
+              <span class="text-xs font-mono text-primary font-semibold">2026</span>
+            </div>
+            <ul class="list-disc ps-5 text-xs sm:text-sm text-muted-foreground space-y-1">
+              <li>Built a multi-sheet calculator turning soil type, root depth, ETo & Kc into irrigation depth, interval & daily volume (L/day & m³/day) for any area, with Egyptian climate ETo & crop tables.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h3 class="font-bold text-sm">Technical Writing — Irrigation Engineering Series (LinkedIn)</h3>
+              <span class="text-xs font-mono text-primary font-semibold">2026</span>
+            </div>
+            <p class="text-xs sm:text-sm text-muted-foreground">Publish a weekly Arabic technical series on soil water, water quality, irrigation design and site execution, with 1,100+ LinkedIn followers.</p>
+          </div>
+        </section>
+
+        <!-- Internships -->
+        <section class="space-y-3">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="التدريب الميداني" data-en="Internships & Field Training">التدريب الميداني</h2>
+          <div class="flex flex-wrap justify-between gap-2 text-xs sm:text-sm">
+            <div><strong>Summer Training — Regional Water Research Center</strong> (Qanater El Khayreya) — Water distribution & soil-water analysis field experiments.</div>
+            <span class="font-mono text-primary font-semibold">Aug 2025</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 text-xs sm:text-sm">
+            <div><strong>Summer Training — Horticulture Research Institute</strong> (Qanater El Khayreya) — Irrigation scheduling & plant water needs assessment.</div>
+            <span class="font-mono text-primary font-semibold">Jul 2025</span>
+          </div>
+        </section>
+
+        <!-- Skills & Languages -->
+        <section class="space-y-2 text-xs sm:text-sm text-muted-foreground">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-primary font-bold border-b border-border pb-1.5" data-ar="المهارات واللغات" data-en="Skills & Languages">المهارات واللغات</h2>
+          <p><strong class="text-foreground">Irrigation Execution:</strong> mainlines and laterals, pop-up sprinklers, GR drip tubing, solvent welding, butt fusion, hydro-testing, valve boxes, solenoid valves, controller wiring.</p>
+          <p><strong class="text-foreground">Design & Analysis:</strong> AutoCAD (irrigation layouts), reading shop drawings, FAO-56 Penman-Monteith ETo, crop water requirements, irrigation scheduling, soil field capacity and saturation tests.</p>
+          <p><strong class="text-foreground">Controllers (site exposure):</strong> Rain Bird ESP-LX-IVM Pro (2-wire), Hunter ICD decoders.</p>
+          <p><strong class="text-foreground">Site Management:</strong> crew supervision, daily progress reporting, consultant handover, multi-discipline coordination.</p>
+          <p><strong class="text-foreground">Software:</strong> AutoCAD, Microsoft Excel, Word and PowerPoint. In development: RainCAD, WaterGEMS, ArcGIS, Python.</p>
+          <p><strong class="text-foreground">Languages:</strong> Arabic (Native) • English (Good — reading, writing and communication).</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="border-t border-border bg-surface py-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+      <span data-ar="© 2026 أحمد محمد مبارك" data-en="© 2026 Ahmed Mohamed Mobarak">© 2026 أحمد محمد مبارك</span>
+      <a href="index.html" class="text-primary font-semibold hover:underline" data-ar="العودة للرئيسية" data-en="Back to Home">العودة للرئيسية</a>
+    </div>
+  </footer>
+
+  <script src="public/script.min.js?v=7.0" defer></script>
+</body>
+</html>

@@ -1,408 +1,284 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الخدمات | أحمد مبارك</title>
-    <meta name="description" content="خدمات هندسة الري المتقدمة، تحليل التربة، والإشراف الفني على المشاريع الزراعية واللاندسكيب.">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
-    
-    <!-- Compiled Tailwind CSS -->
-    <link rel="stylesheet" href="public/tailwind.min.css">
-    
-    <!-- Custom Style (Minified) -->
-    <link rel="stylesheet" href="public/style.min.css?v=5.0">
-    
-    <!-- Lucide Icons (Self-Hosted) -->
-    <script src="public/lucide.min.js" defer></script>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmed-moparak.netlify.app/services.html">
-    <meta property="og:title" content="الخدمات | أحمد مبارك">
-    <meta property="og:description" content="خدمات هندسة الري المتقدمة، تحليل التربة، والإشراف الفني. حلول هندسية ذكية لترشيد المياه وزيادة الإنتاجية.">
-    <meta property="og:image" content="https://ahmed-moparak.netlify.app/public/og-image.jpg">
-    
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأدوات والخدمات الهندسية | أحمد محمد مبارك</title>
+  <meta name="description" content="خدمات التنفيذ الميداني لشبكات الري، التصميم الهيدروليكي بـ AutoCAD، وحاسبة جدولة الري FAO-56 ومفسر الملوحة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="public/tailwind.min.css">
+  <link rel="stylesheet" href="public/style.min.css?v=7.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
-<body class="bg-background text-foreground transition-colors duration-300">
-    <!-- Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="loader-logo">
-            <i data-lucide="leaf" class="text-primary w-8 h-8"></i>
+<body class="bg-background text-foreground blueprint-bg">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
         </div>
-        <div class="loader-bar">
-            <div id="loader-progress" class="loader-progress"></div>
+        <div class="leading-tight">
+          <span class="block font-bold text-sm sm:text-base" data-ar="أحمد مبارك" data-en="Ahmed Mobarak">أحمد مبارك</span>
+          <span class="block text-[10px] font-mono text-muted-foreground" data-ar="مهندس ري ولاندسكيب" data-en="Irrigation & Landscape Eng.">مهندس ري ولاندسكيب</span>
         </div>
-        <p class="text-[10px] uppercase tracking-[0.3em] text-primary font-bold mt-4">جاري التحميل...</p>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="index.html" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="nav-link" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="nav-link" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="nav-link active" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="nav-link" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="nav-link" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="nav-link" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-border bg-surface text-xs font-mono font-semibold hover:border-primary"><span class="lang-toggle-label">EN</span></button>
+        <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-border bg-surface hover:border-primary" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <a href="contact.html" class="hidden sm:inline-flex btn-solid px-4 py-2 text-xs" data-ar="اطلب استشارة" data-en="Consult">اطلب استشارة</a>
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-lg border border-border bg-surface" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
     </div>
-
-    <!-- Noise Texture -->
-    <div class="noise"></div>
-
-    <!-- Custom Cursor -->
-    <div id="cursor-dot" class="cursor-dot hidden" aria-hidden="true"></div>
-    <div id="cursor-follower" class="cursor-follower hidden" aria-hidden="true"></div>
-
-    <!-- Background Blobs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-background">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-border bg-surface px-4 py-4">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </div>
     </div>
+  </header>
 
-    <!-- Scroll Progress -->
-    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-primary z-[100] transition-all duration-300"></div>
-
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-500 ease-in-out nav-scrolled">
-        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
-            <!-- Logo -->
-            <div class="flex items-center gap-2 md:gap-3 shrink-0">
-                <div class="w-8 h-8 md:w-10 md:h-10 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
-                    <i data-lucide="leaf" class="text-primary w-4 h-4 md:w-5 md:h-5"></i>
-                </div>
-                <span class="text-lg md:text-xl font-heading font-serif text-foreground tracking-wide whitespace-nowrap">أحمد مبارك</span>
-            </div>
-
-            <!-- Desktop Links -->
-            <div class="hidden lg:flex items-center gap-10">
-                <div class="flex items-center gap-8">
-                    <a href="index.html" class="nav-link-item">الرئيسية</a>
-                    <a href="about.html" class="nav-link-item">من أنا</a>
-                    <a href="services.html" class="nav-link-item active">الخدمات</a>
-                    <a href="portfolio.html" class="nav-link-item">أعمالي</a>
-                    <a href="articles.html" class="nav-link-item">مقالات علمية</a>
-                    <a href="contact.html" class="nav-link-item">تواصل معي</a>
-                </div>
-                
-                <div class="flex items-center gap-4 border-r border-foreground/10 pr-6 mr-2">
-                <div class="flex items-center gap-4">
-                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-muted transition-colors">
-                        <i data-lucide="moon" class="dark:hidden w-5 h-5"></i>
-                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
-                    </button>
-                </div>
-                </div>
-            </div>
-
-            <!-- Mobile Actions -->
-            <div class="flex items-center gap-2 md:gap-4 lg:hidden shrink-0">
-                <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-muted transition-colors">
-                    <i data-lucide="moon" class="dark:hidden w-5 h-5"></i>
-                    <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
-                </button>
-                <button id="mobile-menu-toggle" class="text-foreground p-2">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                    <i data-lucide="x" class="w-6 h-6 hidden"></i>
-                </button>
-            </div>
+  <main class="py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- Services Overview -->
+      <section class="space-y-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-primary font-semibold" data-ar="مجالات العمل الهندسي" data-en="Engineering Services">مجالات العمل الهندسي</span>
+          <h1 class="text-3xl sm:text-5xl font-bold mt-1" data-ar="حلول متكاملة من الدراسة للتسليم" data-en="End-to-End Irrigation & Landscape Solutions">حلول متكاملة من الدراسة للتسليم</h1>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="lg:hidden glass fixed top-full left-0 right-0 border-t border-border overflow-hidden max-h-0 transition-all duration-300">
-            <div class="flex flex-col p-6 gap-4">
-                <a href="index.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">الرئيسية</a>
-                <a href="about.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">من أنا</a>
-                <a href="services.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">الخدمات</a>
-                <a href="portfolio.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">أعمالي</a>
-                <a href="articles.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">مقالات علمية</a>
-                <a href="contact.html" class="mobile-nav-link text-lg font-medium hover:text-primary transition-colors">تواصل معي</a>
-            </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bento-card p-6 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+            <h2 class="text-lg font-bold" data-ar="التنفيذ الميداني وإدارة المواقع" data-en="Site Execution & Supervision">التنفيذ الميداني وإدارة المواقع</h2>
+            <p class="text-sm text-muted-foreground" data-ar="تنفيذ شبكات اللاندسكيب من اللوحات التنفيذية: خطوط رئيسية وفرعية، تنقيط GR 16 مم، رشاشات غاطسة، لحام Solvent & Butt Fusion، واختبارات الضغط." data-en="Executing shop drawings on site: mainlines, laterals, 16mm GR drip, pop-up sprinklers, solvent & butt fusion, and hydro-testing.">
+              تنفيذ شبكات اللاندسكيب من اللوحات التنفيذية: خطوط رئيسية وفرعية، تنقيط GR 16 مم، رشاشات غاطسة، لحام Solvent & Butt Fusion، واختبارات الضغط.
+            </p>
+          </div>
+
+          <div class="bento-card p-6 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="compass" class="w-5 h-5"></i></div>
+            <h2 class="text-lg font-bold" data-ar="التصميم وجدولة الري (FAO-56)" data-en="AutoCAD Design & FAO-56 Scheduling">التصميم وجدولة الري (FAO-56)</h2>
+            <p class="text-sm text-muted-foreground" data-ar="إعداد مخططات AutoCAD، حساب الاحتياجات المائية بـ Penman-Monteith، وتحديد فترات وكميات الري بدقة لمختلف الترب والمحاصيل." data-en="AutoCAD irrigation layouts, Penman-Monteith ETo calculations, and precise water scheduling tailored to soil and crop parameters.">
+              إعداد مخططات AutoCAD، حساب الاحتياجات المائية بـ Penman-Monteith، وتحديد فترات وكميات الري بدقة لمختلف الترب والمحاصيل.
+            </p>
+          </div>
+
+          <div class="bento-card p-6 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+            <h2 class="text-lg font-bold" data-ar="التحكم الآلي وتسليم الاستشاريين" data-en="2-Wire Automation & Handover">التحكم الآلي وتسليم الاستشاريين</h2>
+            <p class="text-sm text-muted-foreground" data-ar="تمديد كابلات التحكم الأرضية، تجميع غرف المحابس، لوحات Rain Bird ESP-LX-IVM Pro و Hunter ICD، وتسليم الأعمال للاستشاريين." data-en="Control cable routing, solenoid valve-box integration, Rain Bird ESP-LX-IVM & Hunter ICD wiring, and formal consultant handovers.">
+              تمديد كابلات التحكم الأرضية، تجميع غرف المحابس، لوحات Rain Bird ESP-LX-IVM Pro و Hunter ICD، وتسليم الأعمال للاستشاريين.
+            </p>
+          </div>
         </div>
-    </nav>
+      </section>
 
-    <main class="pt-32">
-        <!-- Services Section -->
-        <section id="services" class="section-padding bg-background relative overflow-hidden">
-            <div class="container mx-auto relative z-10">
-                <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
-                    <div class="md:max-w-2xl text-right reveal-x">
-                        <span class="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">الخبرات التقنية</span>
-                        <h1 class="text-4xl md:text-6xl font-heading font-serif mb-6 leading-tight text-foreground"><span>حلول ترسم ملامح</span> <span class="text-primary opacity-90">المستقبل الأخضر</span></h1>
-                    </div>
-                    <p class="text-lg text-muted-foreground max-w-sm font-light text-right reveal-y">
-                        نجمع بين القواعد الهندسية الصارمة والوعي البيئي لنقدم نظام ري ذكي يحفظ الموارد ويجمّل الحياة.
-                    </p>
-                </div>
-
-                <!-- Partners Strip -->
-                <div class="mb-24 py-8 border-y border-primary/10 opacity-30 grayscale flex flex-wrap justify-center gap-12 text-sm font-bold tracking-widest reveal-y">
-                    <span>HUNTER</span>
-                    <span>RAIN BIRD</span>
-                    <span>TORO</span>
-                    <span>NETAFIM</span>
-                    <span>GRUNDFOS</span>
-                </div>
-
-                <div class="grid lg:grid-cols-3 gap-8 mb-20">
-                    <div class="group relative h-full reveal-y stagger-1">
-                        <div class="relative h-full glass p-10 rounded-3xl border border-border bg-card/30 hover:border-primary/30 transition-all duration-700 overflow-hidden flex flex-col justify-between shadow-lg card-shine">
-                            <div>
-                                <div class="flex justify-between items-start mb-12">
-                                    <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 water-pulse">
-                                        <i data-lucide="layers" class="w-8 h-8"></i>
-                                    </div>
-                                    <span class="text-5xl font-heading text-foreground/5 font-serif">01</span>
-                                </div>
-                                <h4 class="text-2xl font-body font-medium mb-6 text-foreground group-hover:text-primary transition-colors">هندسة الري الذكية</h4>
-                                <p class="text-muted-foreground leading-relaxed text-lg font-light mb-8 group-hover:text-foreground/80 transition-colors">
-                                    تطوير أنظمة هيدروليكية متقدمة تدمج بين كفاءة الطاقة وترشيد المياه، باستخدام أدوات احترافية لضمان الدقة في كل قطرة.
-                                </p>
-                                <ul class="space-y-4 mb-8 text-sm text-muted-foreground pr-0 list-none text-right">
-                                    <li class="flex items-center gap-3 justify-end"><span>تصميم شبكات الري بالتنقيط والرش</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>حساب الاحتياجات المائية (Etc)</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>نمذجة هيدروليكية متقدمة</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="group relative h-full reveal-y stagger-2">
-                        <div class="relative h-full glass p-10 rounded-3xl border border-border bg-card/30 hover:border-primary/30 transition-all duration-700 overflow-hidden flex flex-col justify-between shadow-lg card-shine">
-                            <div>
-                                <div class="flex justify-between items-start mb-12">
-                                    <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 water-pulse">
-                                        <i data-lucide="activity" class="w-8 h-8"></i>
-                                    </div>
-                                    <span class="text-5xl font-heading text-foreground/5 font-serif">02</span>
-                                </div>
-                                <h4 class="text-2xl font-body font-medium mb-6 text-foreground group-hover:text-primary transition-colors">تحليل الأراضي والموارد</h4>
-                                <p class="text-muted-foreground leading-relaxed text-lg font-light mb-8 group-hover:text-foreground/80 transition-colors">
-                                    إجراء الدراسات الميدانية العميقة وتحليلات التربة الشاملة لتقديم رؤى علمية تضمن استدامة الرقعة الخضراء.
-                                </p>
-                                <ul class="space-y-4 mb-8 text-sm text-muted-foreground pr-0 list-none text-right">
-                                    <li class="flex items-center gap-3 justify-end"><span>اختبارات كفاءة التربة ونفاذيتها</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>دراسات ملوحة التربة والمياه</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>رفع مساحي وطبوغرافي دقيق</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="group relative h-full reveal-y stagger-3">
-                        <div class="relative h-full glass p-10 rounded-3xl border border-border bg-card/30 hover:border-primary/30 transition-all duration-700 overflow-hidden flex flex-col justify-between shadow-lg card-shine">
-                            <div>
-                                <div class="flex justify-between items-start mb-12">
-                                    <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 water-pulse">
-                                        <i data-lucide="shield-check" class="w-8 h-8"></i>
-                                    </div>
-                                    <span class="text-5xl font-heading text-foreground/5 font-serif">03</span>
-                                </div>
-                                <h4 class="text-2xl font-body font-medium mb-6 text-foreground group-hover:text-primary transition-colors">إشراف هندسي متكامل</h4>
-                                <p class="text-muted-foreground leading-relaxed text-lg font-light mb-8 group-hover:text-foreground/80 transition-colors">
-                                    نرافق المشروع من الفكرة إلى التنفيذ، مع مراقبة دقيقة لأعلى المعايير الهندسية لضمان جودة الأداء.
-                                </p>
-                                <ul class="space-y-4 mb-8 text-sm text-muted-foreground pr-0 list-none text-right">
-                                    <li class="flex items-center gap-3 justify-end"><span>متابعة مراحل التنفيذ الميداني</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>استلام بنود الأعمال الهيدروليكية</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                    <li class="flex items-center gap-3 justify-end"><span>تقديم تقارير فنية دورية</span> <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Irrigation Savings Calculator (Lead Magnet) -->
-                <div class="mt-32 reveal-scale">
-                    <div class="glass p-12 md:p-20 rounded-[3rem] border border-primary/20 bg-primary/5 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--primary)_0%,_transparent_100%)] opacity-[0.05]"></div>
-                        <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center">
-                            <div class="lg:w-1/2 text-right">
-                                <span class="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4 block">أداة هندسية مجانية</span>
-                                <h2 class="text-4xl font-heading font-serif mb-8 text-foreground">احسب مقدار <span class="text-primary">التوفير السنوي</span></h2>
-                                <p class="text-muted-foreground text-lg font-light leading-relaxed mb-10">
-                                    هل تعلم أن التحويل للري الحديث قد يوفر لك آلاف الأمتار المكعبة من المياه سنوياً؟ استخدم حاسبتنا الهندسية لتقدير العائد على الاستثمار.
-                                </p>
-                                <div class="flex items-center gap-6 justify-end">
-                                    <div class="text-center">
-                                        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mx-auto mb-2"><i data-lucide="zap" class="w-6 h-6"></i></div>
-                                        <p class="text-[10px] font-bold uppercase text-muted-foreground">نتائج لحظية</p>
-                                    </div>
-                                    <div class="text-center">
-                                        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mx-auto mb-2"><i data-lucide="check-check" class="w-6 h-6"></i></div>
-                                        <p class="text-[10px] font-bold uppercase text-muted-foreground">دقة هندسية</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="lg:w-1/2 w-full reveal-y">
-                                <div class="glass p-8 md:p-10 rounded-3xl border border-primary/20 bg-background shadow-2xl glow-stat card-shine">
-                                    <div class="space-y-8">
-                                        <div>
-                                            <label class="block text-sm font-bold mb-4 opacity-70">المساحة الإجمالية (بالفدان)</label>
-                                            <input type="number" id="area-input" value="10" class="w-full px-6 py-4 rounded-2xl bg-muted/30 border border-border focus:border-primary outline-none transition-all text-xl font-bold">
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-bold mb-4 opacity-70">نوع المحصول</label>
-                                            <select id="crop-select" class="w-full px-6 py-4 rounded-2xl bg-muted/30 border border-border focus:border-primary outline-none transition-all text-lg font-medium">
-                                                <option value="4000">أشجار فاكهة (احتياج متوسط)</option>
-                                                <option value="6000">محاصيل حقلية (احتياج عالٍ)</option>
-                                                <option value="2500">نباتات زينة (احتياج منخفض)</option>
-                                            </select>
-                                        </div>
-                                        <button id="calc-savings-btn" class="w-full py-5 bg-primary text-white rounded-2xl font-bold text-xl hover:bg-primary-dark transition-all shadow-xl">
-                                            احسب التوفير الآن
-                                        </button>
-                                        <div id="calc-result" class="hidden pt-8 border-t border-border animate-fade-in">
-                                            <div class="text-center">
-                                                <p class="text-muted-foreground text-sm mb-2">توفير مياه تقديري يصل إلى:</p>
-                                                <p class="text-4xl md:text-5xl font-heading font-serif text-primary"><span id="savings-value">0</span> م³ / سنة</p>
-                                                <p class="text-[10px] text-muted-foreground mt-4 italic">* هذه الحسابات تقديرية وتخضع للمعاينة الميدانية</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ Section -->
-                <div class="mt-32 max-w-4xl mx-auto">
-                    <div class="text-center mb-16 reveal-y">
-                        <span class="text-primary font-medium tracking-[0.3em] uppercase text-xs mb-4 block">الأسئلة الشائعة</span>
-                        <h2 class="text-3xl md:text-4xl font-heading font-serif text-foreground">كل ما تريد <span class="text-primary">معرفته</span></h2>
-                    </div>
-
-                    <div class="space-y-4 reveal-y">
-                        <!-- FAQ Item 1 -->
-                        <div class="glass rounded-2xl border border-border overflow-hidden">
-                            <button class="faq-toggle-btn w-full p-6 text-right flex justify-between items-center group">
-                                <span class="text-lg font-bold">ما هي مدة تنفيذ مشروع ري متكامل؟</span>
-                                <i data-lucide="chevron-down" class="icon w-5 h-5 text-primary transition-transform"></i>
-                            </button>
-                            <div class="p-6 pt-0 text-muted-foreground font-light leading-relaxed hidden">
-                                تختلف المدة حسب مساحة المشروع وتعقيده، ولكن عادة ما تستغرق المشاريع السكنية من 7 إلى 14 يوم عمل، بينما المشاريع الزراعية الكبرى تعتمد على جدول زمني محدد بعد الدراسة.
-                            </div>
-                        </div>
-                        <!-- FAQ Item 2 -->
-                        <div class="glass rounded-2xl border border-border overflow-hidden">
-                            <button class="faq-toggle-btn w-full p-6 text-right flex justify-between items-center group">
-                                <span class="text-lg font-bold">هل توفرون ضماناً على الأنظمة المنفذة؟</span>
-                                <i data-lucide="chevron-down" class="icon w-5 h-5 text-primary transition-transform"></i>
-                            </button>
-                            <div class="p-6 pt-0 text-muted-foreground font-light leading-relaxed hidden">
-                                نعم، نقدم ضماناً كاملاً على التصميم والتنفيذ لمدة عام، بالإضافة إلى ضمان الوكيل على المكونات (مثل المضخات ولوحات التحكم) والذي قد يصل إلى 5 سنوات.
-                            </div>
-                        </div>
-                        <!-- FAQ Item 3 -->
-                        <div class="glass rounded-2xl border border-border overflow-hidden">
-                            <button class="faq-toggle-btn w-full p-6 text-right flex justify-between items-center group">
-                                <span class="text-lg font-bold">هل يمكن تحويل نظام ري قديم إلى نظام ري ذكي؟</span>
-                                <i data-lucide="chevron-down" class="icon w-5 h-5 text-primary transition-transform"></i>
-                            </button>
-                            <div class="p-6 pt-0 text-muted-foreground font-light leading-relaxed hidden">
-                                بالتأكيد، نقوم بعملية "Upgrading" للأنظمة القديمة عن طريق إضافة حساسات الرطوبة ولوحات التحكم الذكية (Smart Controllers) التي تعمل عبر الواي فاي، مما يوفر الكثير من المياه المهدورة.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass p-12 rounded-[2rem] border border-primary/20 bg-primary/5 text-center reveal-scale mt-24">
-                    <h3 class="text-3xl font-heading font-serif text-foreground mb-6">هل تبحث عن حلول مخصصة لمشروعك؟</h3>
-                    <p class="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto font-light">
-                        نحن نقدم استشارات هندسية متكاملة تبدأ من دراسة الجدوى وحتى التشغيل النهائي. دعنا نناقش كيف يمكننا رفع كفاءة مشروعك.
-                    </p>
-                    <a href="contact.html" class="inline-flex items-center gap-4 px-10 py-5 bg-primary text-white rounded-full font-bold text-lg hover:bg-primary-dark transition-all shadow-xl shadow-primary/20">
-                        <span>احجز استشارة فنية</span>
-                        <i data-lucide="calendar" class="w-5 h-5"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-background border-t border-border pt-24 pb-12 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-[0.02] pointer-events-none"></div>
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <div class="flex flex-col lg:flex-row justify-between items-start gap-16 mb-20">
-                <div class="max-w-md text-right lg:text-right">
-                    <div class="flex items-center gap-3 mb-8 justify-end">
-                        <span class="text-2xl font-heading font-serif text-foreground tracking-widest uppercase">أحمد مبارك</span>
-                        <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
-                            <i data-lucide="leaf" class="text-primary w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <p class="text-muted-foreground leading-relaxed mb-10 font-light text-lg text-right">
-                        نؤمن بأن هندسة الري هي قلب كل مساحة خضراء نابضة. ندمج المعرفة العلمية بالتقنيات الحديثة لنصنع بيئات مستدامة تليق بطموحكم.
-                    </p>
-                    <div class="flex gap-4 justify-end flex-wrap">
-                        <a href="https://www.linkedin.com/in/ahmed-moparak-273a94241" target="_blank" rel="noopener noreferrer" class="social-channel-btn" aria-label="LinkedIn">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                        </a>
-                        <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="social-channel-btn" aria-label="واتساب">
-                            <i data-lucide="message-circle" class="w-5 h-5"></i>
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029VbCLBoWEKyZFS6z9Wi3g" target="_blank" rel="noopener noreferrer" class="social-channel-btn whatsapp-channel" aria-label="قناة واتساب">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                        </a>
-                        <a href="https://t.me/Eng_Moparak" target="_blank" rel="noopener noreferrer" class="social-channel-btn telegram-channel" aria-label="قناة تيليجرام">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 lg:gap-32 text-right">
-                    <div>
-                        <h5 class="text-primary text-[10px] uppercase tracking-widest font-bold mb-8">النشرة العلمية</h5>
-                        <p class="text-muted-foreground text-xs mb-6 font-light">اشترك لتصلك أحدث الأبحاث والمقالات في هندسة الري.</p>
-                        <form class="flex gap-2">
-                            <input type="email" placeholder="بريدك الإلكتروني" class="flex-1 bg-muted/30 border border-border rounded-xl px-4 py-2 text-sm outline-none focus:border-primary transition-all">
-                            <button class="bg-primary text-white p-2 rounded-xl hover:bg-primary-dark transition-all">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                            </button>
-                        </form>
-                    </div>
-                    <div>
-                        <h5 class="text-primary text-[10px] uppercase tracking-widest font-bold mb-8">التنقل</h5>
-                        <ul class="space-y-4 text-muted-foreground text-sm font-medium">
-                            <li><a href="index.html" class="hover:text-primary transition-colors flex items-center gap-3 justify-end"><span>الرئيسية</span> <i data-lucide="home" class="w-4 h-4"></i></a></li>
-                            <li><a href="about.html" class="hover:text-primary transition-colors flex items-center gap-3 justify-end"><span>من أنا</span> <i data-lucide="user" class="w-4 h-4"></i></a></li>
-                            <li><a href="services.html" class="text-primary transition-colors flex items-center gap-3 justify-end font-bold"><span>الخدمات</span> <i data-lucide="cog" class="w-4 h-4"></i></a></li>
-                            <li><a href="portfolio.html" class="hover:text-primary transition-colors flex items-center gap-3 justify-end"><span>الأعمال</span> <i data-lucide="briefcase" class="w-4 h-4"></i></a></li>
-                            <li><a href="articles.html" class="hover:text-primary transition-colors flex items-center gap-3 justify-end"><span>مقالات علمية</span> <i data-lucide="book-open" class="w-4 h-4"></i></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="border-t border-border pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
-                <p class="text-muted-foreground/50 text-[10px] uppercase tracking-widest font-bold">
-                    © 2026 أحمد مبارك. جميع الحقوق محفوظة.
-                </p>
-                
-                <button id="scroll-to-top" class="group flex items-center gap-4 text-muted-foreground hover:text-primary transition-all duration-500">
-                    <span class="text-[10px] uppercase tracking-widest font-bold">العودة للأعلى</span>
-                    <div class="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:border-primary transition-colors">
-                        <i data-lucide="arrow-up" class="w-4 h-4"></i>
-                    </div>
-                </button>
-            </div>
+      <!-- Tools Section -->
+      <section class="space-y-8" data-tab-group>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-primary font-semibold" data-ar="أدوات مجانية لمجتمع الري" data-en="Free Engineering Tools">أدوات مجانية لمجتمع الري</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-ar="جرب الحاسبات الهندسية مباشرة" data-en="Interactive Calculators & Advisor">جرب الحاسبات الهندسية مباشرة</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 bg-surface p-1.5 rounded-2xl border border-border">
+            <button type="button" class="tab-btn active" data-target="svc-fao56" data-ar="جدولة الري FAO-56" data-en="FAO-56 Scheduler">جدولة الري FAO-56</button>
+            <button type="button" class="tab-btn" data-target="svc-salinity" data-ar="مفسر ملوحة EC" data-en="Salinity (EC)">مفسر ملوحة EC</button>
+            <button type="button" class="tab-btn" data-target="svc-advisor" data-ar="مستشار الشبكة" data-en="System Advisor">مستشار الشبكة</button>
+          </div>
         </div>
-    </footer>
 
-    <!-- Quick Nav Dock -->
-    <nav class="quick-nav" aria-label="تنقل سريع">
-        <a href="index.html" title="الرئيسية"><i data-lucide="home" class="w-4 h-4"></i></a>
-        <a href="about.html" title="من أنا"><i data-lucide="user" class="w-4 h-4"></i></a>
-        <a href="portfolio.html" title="أعمالي"><i data-lucide="briefcase" class="w-4 h-4"></i></a>
-        <a href="contact.html" title="تواصل"><i data-lucide="mail" class="w-4 h-4"></i></a>
-    </nav>
+        <div id="svc-fao56" class="tab-pane bento-card p-6 md:p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="eto-region" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="الإقليم المناخي" data-en="Climate Region">الإقليم المناخي</label>
+                  <select id="eto-region" class="field-input">
+                    <option value="4.5" data-ar="الدلتا والساحل الشمالي (4.5)" data-en="Delta & North Coast (4.5)">الدلتا والساحل الشمالي (4.5)</option>
+                    <option value="5.4" data-ar="مصر الوسطى والقاهرة (5.4)" data-en="Middle Egypt & Cairo (5.4)">مصر الوسطى والقاهرة (5.4)</option>
+                    <option value="6.8" data-ar="صعيد مصر (6.8)" data-en="Upper Egypt (6.8)">صعيد مصر (6.8)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="eto-custom" class="block text-xs font-semibold text-muted-foreground mb-1.5">ETo (mm/day)</label>
+                  <input id="eto-custom" type="number" step="0.1" min="0.5" max="15" value="4.5" class="field-input font-mono">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="calc-crop" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="المحصول" data-en="Crop">المحصول</label>
+                  <select id="calc-crop" class="field-input">
+                    <option value="turf" data-ar="نجيل وزينة لاندسكيب (Kc 0.85)" data-en="Landscape & Turf (Kc 0.85)">نجيل وزينة لاندسكيب (Kc 0.85)</option>
+                    <option value="veg" data-ar="خضروات (Kc 1.15)" data-en="Vegetables (Kc 1.15)">خضروات (Kc 1.15)</option>
+                    <option value="field" data-ar="محاصيل حقلية (Kc 1.15)" data-en="Field Crops (Kc 1.15)">محاصيل حقلية (Kc 1.15)</option>
+                    <option value="fruit" data-ar="أشجار فاكهة (Kc 0.75)" data-en="Fruit Trees (Kc 0.75)">أشجار فاكهة (Kc 0.75)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="calc-soil" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="نوع التربة" data-en="Soil Type">نوع التربة</label>
+                  <select id="calc-soil" class="field-input">
+                    <option value="sand" data-ar="تربة رملية" data-en="Sandy">تربة رملية</option>
+                    <option value="loam" data-ar="تربة طمية" data-en="Loamy">تربة طمية</option>
+                    <option value="clay" data-ar="تربة طينية" data-en="Clay">تربة طينية</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="calc-area" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="المساحة" data-en="Area">المساحة</label>
+                  <input id="calc-area" type="number" step="any" min="1" value="1000" class="field-input font-mono">
+                </div>
+                <div>
+                  <label for="calc-unit" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="الوحدة" data-en="Unit">الوحدة</label>
+                  <select id="calc-unit" class="field-input">
+                    <option value="m2" data-ar="متر مربع (m²)" data-en="Square Meters (m²)">متر مربع (m²)</option>
+                    <option value="feddan" data-ar="فدان (4,200 m²)" data-en="Feddan (4,200 m²)">فدان (4,200 m²)</option>
+                  </select>
+                </div>
+              </div>
+              <button id="calc-schedule-btn" type="button" class="btn-solid w-full py-3 text-sm" data-ar="احسب جدول الري" data-en="Calculate Schedule">احسب جدول الري</button>
+            </div>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/201062756257" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
-    </a>
+            <div id="calc-result" class="lg:col-span-6 bg-background rounded-2xl border border-border p-6 grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-surface border border-border"><span class="text-[11px] text-muted-foreground block">L/day</span><strong id="res-liters" class="text-xl font-mono text-primary">—</strong></div>
+              <div class="p-4 rounded-xl bg-surface border border-border"><span class="text-[11px] text-muted-foreground block">m³/day</span><strong id="res-m3" class="text-xl font-mono text-primary">—</strong></div>
+              <div class="p-4 rounded-xl bg-surface border border-border"><span class="text-[11px] text-muted-foreground block" data-ar="عمق الرية" data-en="Net Depth">عمق الرية</span><strong id="res-depth" class="text-lg font-mono">—</strong></div>
+              <div class="p-4 rounded-xl bg-surface border border-border"><span class="text-[11px] text-muted-foreground block" data-ar="فترة الري" data-en="Interval">فترة الري</span><strong id="res-interval" class="text-lg font-mono">—</strong></div>
+              <div class="p-4 rounded-xl bg-surface border border-border"><span class="text-[11px] text-muted-foreground block">ETc</span><strong id="res-etc" class="text-base font-mono">—</strong></div>
+              <div class="p-4 rounded-xl bg-primary/10 border border-primary/20"><span class="text-[11px] text-primary block" data-ar="التوفير السنوي" data-en="Annual Saved">التوفير السنوي</span><strong id="res-saved" class="text-base font-mono text-primary">—</strong></div>
+            </div>
+          </div>
+        </div>
 
-    <!-- Script (Minified) -->
-    <script src="public/script.min.js?v=5.0" defer></script>
+        <div id="svc-salinity" class="tab-pane hidden bento-card p-6 md:p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <label for="soil-ec-input" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="الملوحة EC (dS/m)" data-en="Salinity EC (dS/m)">الملوحة EC (dS/m)</label>
+                <input id="soil-ec-input" type="number" step="0.1" min="0.1" value="1.8" class="field-input font-mono">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="soil-type-select" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="قوام التربة" data-en="Soil Texture">قوام التربة</label>
+                  <select id="soil-type-select" class="field-input">
+                    <option value="sand" data-ar="تربة رملية" data-en="Sandy">تربة رملية</option>
+                    <option value="loam" data-ar="تربة طمية" data-en="Loamy">تربة طمية</option>
+                    <option value="clay" data-ar="تربة طينية" data-en="Clay">تربة طينية</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="crop-sens-select" class="block text-xs font-semibold text-muted-foreground mb-1.5" data-ar="حساسية المحصول" data-en="Crop Sensitivity">حساسية المحصول</label>
+                  <select id="crop-sens-select" class="field-input">
+                    <option value="sensitive" data-ar="حساس" data-en="Sensitive">حساس</option>
+                    <option value="medium" selected data-ar="متوسط" data-en="Moderate">متوسط</option>
+                    <option value="tolerant" data-ar="متحمل" data-en="Tolerant">متحمل</option>
+                  </select>
+                </div>
+              </div>
+              <button id="calc-soil-btn" type="button" class="btn-solid w-full py-3 text-sm" data-ar="تحليل العينة" data-en="Analyze Sample">تحليل العينة</button>
+            </div>
+            <div id="soil-test-result" class="hidden lg:col-span-6 bg-background rounded-2xl border border-border p-6 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-mono text-primary font-semibold" data-ar="تقييم FAO-29" data-en="FAO-29 Report">تقييم FAO-29</span>
+                <span id="soil-ppm-value" class="text-xs font-mono text-muted-foreground">— PPM</span>
+              </div>
+              <h4 id="soil-status-text" class="font-bold text-lg"></h4>
+              <div class="p-3 rounded-xl bg-surface border border-border"><span class="text-xs text-muted-foreground" data-ar="الاحتياج الغسلي: " data-en="Leaching Req: ">الاحتياج الغسلي: </span><strong id="soil-lr-value" class="font-mono text-primary"></strong></div>
+              <p id="soil-advice-text" class="text-sm text-muted-foreground"></p>
+              <ul id="soil-crops-list" class="space-y-1"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="svc-advisor" class="tab-pane hidden bento-card p-6 md:p-8">
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="quiz-step space-y-2"><h4 class="text-sm font-bold" data-ar="1. نوع الموقع" data-en="1. Site">1. نوع الموقع</h4>
+              <div class="quiz-option" data-step="1" data-value="villa"><span class="text-sm font-semibold" data-ar="فيلا / حديقة" data-en="Villa">فيلا / حديقة</span></div>
+              <div class="quiz-option" data-step="1" data-value="commercial"><span class="text-sm font-semibold" data-ar="كمبوند / تجاري" data-en="Commercial">كمبوند / تجاري</span></div>
+              <div class="quiz-option" data-step="1" data-value="farm"><span class="text-sm font-semibold" data-ar="مزرعة" data-en="Farm">مزرعة</span></div>
+            </div>
+            <div class="quiz-step space-y-2"><h4 class="text-sm font-bold" data-ar="2. الهدف" data-en="2. Goal">2. الهدف</h4>
+              <div class="quiz-option" data-step="2" data-value="water"><span class="text-sm font-semibold" data-ar="توفير المياه" data-en="Water Savings">توفير المياه</span></div>
+              <div class="quiz-option" data-step="2" data-value="automation"><span class="text-sm font-semibold" data-ar="تحكم 2-Wire" data-en="2-Wire Automation">تحكم 2-Wire</span></div>
+              <div class="quiz-option" data-step="2" data-value="crop"><span class="text-sm font-semibold" data-ar="رفع الإنتاجية" data-en="Yield">رفع الإنتاجية</span></div>
+            </div>
+            <div class="quiz-step space-y-2"><h4 class="text-sm font-bold" data-ar="3. مصدر المياه" data-en="3. Source">3. مصدر المياه</h4>
+              <div class="quiz-option" data-step="3" data-value="gov"><span class="text-sm font-semibold" data-ar="شبكة / خزان" data-en="Municipal">شبكة / خزان</span></div>
+              <div class="quiz-option" data-step="3" data-value="well"><span class="text-sm font-semibold" data-ar="بئر جوفية" data-en="Well">بئر جوفية</span></div>
+              <div class="quiz-option" data-step="3" data-value="canal"><span class="text-sm font-semibold" data-ar="ترعة / نيل" data-en="Canal">ترعة / نيل</span></div>
+            </div>
+          </div>
+          <div id="advisor-result" class="hidden mt-6 p-5 rounded-2xl bg-background border border-primary/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div><h4 id="advisor-rec-title" class="font-bold text-lg"></h4><p id="advisor-rec-desc" class="text-sm text-muted-foreground mt-1"></p><ul id="advisor-rec-specs" class="mt-2 space-y-1"></ul></div>
+            <a id="advisor-wa-btn" href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="btn-solid px-5 py-2.5 text-sm shrink-0" data-ar="استشارة واتساب" data-en="WhatsApp">استشارة واتساب</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="max-w-3xl mx-auto space-y-4 reveal">
+        <h2 class="text-2xl font-bold text-center mb-6" data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</h2>
+        <div class="bento-card overflow-hidden">
+          <button type="button" class="faq-toggle-btn w-full p-5 text-start flex justify-between items-center font-bold text-sm" aria-expanded="false">
+            <span data-ar="هل تعمل في التنفيذ الميداني أم التصميم والمكتب الفني؟" data-en="Do you work in site execution or technical office & design?">هل تعمل في التنفيذ الميداني أم التصميم والمكتب الفني؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-primary transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-5 text-sm text-muted-foreground" data-ar="لدي خبرة ميدانية مباشرة في التنفيذ والتسليم للاستشاريين بمشروعات Mountain View، بالإضافة إلى إعداد مخططات AutoCAD وحسابات FAO-56 للمكتب الفني." data-en="I have direct site execution & consultant handover experience on Mountain View developments, alongside AutoCAD layouts and FAO-56 design calculations.">
+            لدي خبرة ميدانية مباشرة في التنفيذ والتسليم للاستشاريين بمشروعات Mountain View، بالإضافة إلى إعداد مخططات AutoCAD وحسابات FAO-56 للمكتب الفني.
+          </div>
+        </div>
+        <div class="bento-card overflow-hidden">
+          <button type="button" class="faq-toggle-btn w-full p-5 text-start flex justify-between items-center font-bold text-sm" aria-expanded="false">
+            <span data-ar="كيف يمكنني الحصول على نسخة Excel لحاسبة جدولة الري؟" data-en="How can I get the multi-sheet Excel scheduling calculator?">كيف يمكنني الحصول على نسخة Excel لحاسبة جدولة الري؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-primary transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-5 text-sm text-muted-foreground" data-ar="أشارك الملف مجاناً مع مجتمع مهندسي الري عبر LinkedIn وقناة التليجرام، أو يمكنك طلبه مباشرة عبر واتساب." data-en="I share it free with the irrigation community via LinkedIn and Telegram, or you can message me directly on WhatsApp.">
+            أشارك الملف مجاناً مع مجتمع مهندسي الري عبر LinkedIn وقناة التليجرام، أو يمكنك طلبه مباشرة عبر واتساب.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-border bg-surface py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+      <span data-ar="© 2026 أحمد محمد مبارك" data-en="© 2026 Ahmed Mohamed Mobarak">© 2026 أحمد محمد مبارك</span>
+      <div class="flex gap-4">
+        <a href="https://www.linkedin.com/in/ahmed-mobarak-eng" target="_blank" rel="noopener noreferrer" class="hover:text-primary font-semibold">LinkedIn</a>
+        <a href="cv.html" class="hover:text-primary font-semibold">CV</a>
+        <a href="contact.html" class="hover:text-primary font-semibold" data-ar="تواصل" data-en="Contact">تواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-6 h-6"></i></a>
+  <script src="public/script.min.js?v=7.0" defer></script>
 </body>
 </html>

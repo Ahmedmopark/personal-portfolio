@@ -1,244 +1,116 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دراسة حالة: نظام ري فيلا سكنية | أحمد مبارك</title>
-    <meta name="description" content="تفاصيل تصميم وتنفيذ نظام ري ذكي لفيلا سكنية بالقاهرة الجديدة. التحديات والحلول الهندسية والنتائج.">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap" rel="stylesheet">
-    
-    <!-- Compiled Tailwind CSS -->
-    <link rel="stylesheet" href="public/tailwind.min.css">
-    
-    <!-- Custom Style (Minified) -->
-    <link rel="stylesheet" href="public/style.min.css?v=4.1">
-    
-    <!-- Lucide Icons (Self-Hosted) -->
-    <script src="public/lucide.min.js" defer></script>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دراسة حالة: ري فيلا ذكية | أحمد محمد مبارك</title>
+  <meta name="description" content="تفاصيل تصميم وتنفيذ نظام ري ذكي لفيلا سكنية بمساحة 1,200 م² وتوفير 35% من المياه.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="public/tailwind.min.css">
+  <link rel="stylesheet" href="public/style.min.css?v=7.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
-<body class="bg-background text-foreground transition-colors duration-300">
-    <!-- Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="loader-logo">
-            <i data-lucide="leaf" class="text-primary w-8 h-8"></i>
+<body class="bg-background text-foreground blueprint-bg">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-nav sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
         </div>
-        <div class="loader-bar">
-            <div id="loader-progress" class="loader-progress"></div>
-        </div>
-        <p class="text-[10px] uppercase tracking-[0.3em] text-primary font-bold mt-4">جاري التحميل...</p>
+        <span class="font-bold text-sm sm:text-base" data-ar="أحمد مبارك" data-en="Ahmed Mobarak">أحمد مبارك</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="index.html" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="nav-link" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="nav-link active" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="nav-link" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="nav-link" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="nav-link" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="nav-link" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-border bg-surface text-xs font-mono font-semibold hover:border-primary"><span class="lang-toggle-label">EN</span></button>
+        <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-border bg-surface hover:border-primary" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-lg border border-border bg-surface" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
     </div>
-
-    <!-- Noise Texture -->
-    <div class="noise"></div>
-
-    <!-- Background Blobs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-background">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-border bg-surface px-4 py-4">
+      <div class="flex flex-col gap-2">
+        <a href="index.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="about.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="من أنا" data-en="About">من أنا</a>
+        <a href="portfolio.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+        <a href="services.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="الأدوات والخدمات" data-en="Tools & Services">الأدوات والخدمات</a>
+        <a href="articles.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="المقالات" data-en="Articles">المقالات</a>
+        <a href="cv.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</a>
+        <a href="contact.html" class="mobile-nav-link px-3 py-2 rounded-lg text-sm font-medium hover:bg-muted" data-ar="تواصل معي" data-en="Contact">تواصل معي</a>
+      </div>
     </div>
+  </header>
 
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-500 ease-in-out nav-scrolled">
-        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
-            <!-- Logo -->
-            <div class="flex items-center gap-2 md:gap-3 shrink-0">
-                <div class="w-8 h-8 md:w-10 md:h-10 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
-                    <i data-lucide="leaf" class="text-primary w-4 h-4 md:w-5 md:h-5"></i>
-                </div>
-                <span class="text-lg md:text-xl font-heading font-serif text-foreground tracking-wide whitespace-nowrap">أحمد مبارك</span>
-            </div>
+  <main class="py-12 md:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div>
+        <a href="portfolio.html" class="text-xs font-mono text-primary hover:underline" data-ar="← العودة للمشاريع" data-en="← Back to Projects">← العودة للمشاريع</a>
+        <h1 class="text-3xl sm:text-5xl font-bold mt-3" data-ar="تحويل حديقة سكنية إلى نظام ري ذكي (1,200 م²)" data-en="Smart Residential Garden Irrigation System (1,200 m²)">تحويل حديقة سكنية إلى نظام ري ذكي (1,200 م²)</h1>
+      </div>
 
-            <!-- Desktop Links -->
-            <div class="hidden lg:flex items-center gap-10">
-                <div class="flex items-center gap-8">
-                    <a href="index.html" class="nav-link-item">الرئيسية</a>
-                    <a href="about.html" class="nav-link-item">من أنا</a>
-                    <a href="services.html" class="nav-link-item">الخدمات</a>
-                    <a href="portfolio.html" class="nav-link-item active">أعمالي</a>
-                    <a href="articles.html" class="nav-link-item">مقالات علمية</a>
-                    <a href="contact.html" class="nav-link-item">تواصل معي</a>
-                </div>
-                
-                <div class="flex items-center gap-4 border-r border-foreground/10 pr-6 mr-2">
-                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-muted transition-colors">
-                        <i data-lucide="moon" class="dark:hidden w-5 h-5"></i>
-                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
+      <div class="bento-card overflow-hidden aspect-[16/8]">
+        <img src="public/project1.webp" alt="Villa Smart Irrigation" class="w-full h-full object-cover">
+      </div>
 
-            <!-- Mobile Menu Toggle -->
-            <div class="lg:hidden">
-                <button id="mobile-menu-toggle" class="p-2">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bento-card p-5 text-center">
+          <div class="text-2xl font-mono font-bold text-primary">35%</div>
+          <div class="text-xs text-muted-foreground mt-1" data-ar="توفير استهلاك المياه" data-en="Annual Water Savings">توفير استهلاك المياه</div>
         </div>
-    </nav>
-
-    <main class="pt-32">
-        <!-- Project Hero -->
-        <section class="section-padding pb-0">
-            <div class="container mx-auto">
-                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-                    <div class="md:max-w-3xl text-right reveal-x">
-                        <nav class="flex gap-4 mb-6 text-xs font-bold uppercase tracking-widest text-primary">
-                            <a href="portfolio.html" class="hover:underline">المشاريع</a>
-                            <span>/</span>
-                            <span class="text-muted-foreground">نظام ري فيلا سكنية</span>
-                        </nav>
-                        <h1 class="text-4xl md:text-7xl font-heading font-serif mb-8 text-foreground leading-tight">تحويل حديقة سكنية إلى <span class="text-primary">واحة ذكية</span> مستدامة</h1>
-                    </div>
-                </div>
-
-                <div class="relative aspect-[21/9] rounded-[3rem] overflow-hidden border border-border reveal-scale">
-                    <img src="public/project1.webp" alt="Project Image" class="w-full h-full object-cover">
-                </div>
-            </div>
-        </section>
-
-        <!-- Project Overview -->
-        <section class="section-padding">
-            <div class="container mx-auto">
-                <div class="grid lg:grid-cols-3 gap-20">
-                    <!-- Project Info -->
-                    <div class="lg:col-span-1 space-y-12 reveal-x">
-                        <div class="grid grid-cols-2 gap-8">
-                            <div class="space-y-2">
-                                <p class="text-[10px] uppercase tracking-widest font-bold text-primary">العميل</p>
-                                <p class="text-lg font-medium">فيلا خاصة</p>
-                            </div>
-                            <div class="space-y-2">
-                                <p class="text-[10px] uppercase tracking-widest font-bold text-primary">الموقع</p>
-                                <p class="text-lg font-medium">القاهرة الجديدة</p>
-                            </div>
-                            <div class="space-y-2">
-                                <p class="text-[10px] uppercase tracking-widest font-bold text-primary">المساحة</p>
-                                <p class="text-lg font-medium">1,200 م²</p>
-                            </div>
-                            <div class="space-y-2">
-                                <p class="text-[10px] uppercase tracking-widest font-bold text-primary">النوع</p>
-                                <p class="text-lg font-medium">ري ذكي (تنقيط)</p>
-                            </div>
-                        </div>
-
-                        <div class="p-8 glass rounded-3xl border border-primary/20 bg-primary/5 card-shine glow-stat">
-                            <h4 class="text-xl font-bold mb-6 flex items-center gap-3">
-                                <i data-lucide="award" class="text-primary w-6 h-6 water-pulse"></i>
-                                النتائج المحققة
-                            </h4>
-                            <ul class="space-y-6">
-                                <li class="flex items-center gap-4 stagger-1">
-                                    <span class="text-3xl font-heading font-serif text-primary">35%</span>
-                                    <p class="text-sm text-muted-foreground">توفير في استهلاك المياه السنوي</p>
-                                </li>
-                                <li class="flex items-center gap-4 stagger-2">
-                                    <span class="text-3xl font-heading font-serif text-primary">100%</span>
-                                    <p class="text-sm text-muted-foreground">تغطية هيدروليكية متساوية</p>
-                                </li>
-                                <li class="flex items-center gap-4 stagger-3">
-                                    <span class="text-3xl font-heading font-serif text-primary">0%</span>
-                                    <p class="text-sm text-muted-foreground">تدخل يدوي في عملية الري</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Project Content -->
-                    <div class="lg:col-span-2 space-y-16 text-right reveal-y">
-                        <div class="space-y-6">
-                            <h3 class="text-3xl font-heading font-serif text-foreground">عن المشروع</h3>
-                            <p class="text-lg text-muted-foreground leading-relaxed font-light">
-                                واجه العميل مشكلة في جفاف بعض مناطق الحديقة رغم زيادة معدلات الري اليدوي، مما أدى إلى ارتفاع فواتير المياه وتدهور حالة النباتات. كان الهدف هو تصميم نظام ري أوتوماتيكي بالكامل يضمن وصول المياه لكل ركن في الحديقة بدقة متناهية.
-                            </p>
-                        </div>
-
-                        <div class="space-y-8">
-                            <h3 class="text-3xl font-heading font-serif text-foreground">التحدي الهندسي</h3>
-                            <div class="grid md:grid-cols-2 gap-8">
-                                <div class="p-8 glass rounded-2xl border border-border">
-                                    <i data-lucide="alert-circle" class="text-primary w-8 h-8 mb-4"></i>
-                                    <h5 class="text-lg font-bold mb-3">تفاوت المناسيب</h5>
-                                    <p class="text-sm text-muted-foreground font-light">وجود فروق في الارتفاعات داخل الحديقة كان يتطلب حسابات هيدروليكية دقيقة لضمان ثبات الضغط.</p>
-                                </div>
-                                <div class="p-8 glass rounded-2xl border border-border">
-                                    <i data-lucide="alert-circle" class="text-primary w-8 h-8 mb-4"></i>
-                                    <h5 class="text-lg font-bold mb-3">تنوع الغطاء النباتي</h5>
-                                    <p class="text-sm text-muted-foreground font-light">وجود أشجار نخيل بجانب شجيرات زينة وأرضيات نجيلة يتطلب معدلات ري مختلفة لكل نوع.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-8">
-                            <h3 class="text-3xl font-heading font-serif text-foreground">الحل المطبق</h3>
-                            <p class="text-lg text-muted-foreground leading-relaxed font-light">
-                                قمنا بتركيب نظام ري مقسم إلى 6 مناطق (Zones) مستقلة، يتم التحكم بها عبر لوحة تحكم ذكية (Smart Controller). تم استخدام خراطيم تنقيط معوضة للضغط (Pressure Compensating) لضمان توزيع متساوي للمياه بغض النظر عن المسافة من المضخة.
-                            </p>
-                            <div class="bg-card border border-border p-8 rounded-[2rem] space-y-6">
-                                <div class="flex items-start gap-4">
-                                    <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-primary"></i></div>
-                                    <p class="text-base text-foreground/80">استخدام حساسات مطر ورطوبة تربة لإيقاف الري تلقائياً في حالة هطول الأمطار.</p>
-                                </div>
-                                <div class="flex items-start gap-4">
-                                    <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-primary"></i></div>
-                                    <p class="text-base text-foreground/80">تركيب محابس كهربائية عالية الجودة من Rain Bird لضمان طول العمر الافتراضي.</p>
-                                </div>
-                                <div class="flex items-start gap-4">
-                                    <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-1"><i data-lucide="check" class="w-3 h-3 text-primary"></i></div>
-                                    <p class="text-base text-foreground/80">إمكانية التحكم في الحديقة بالكامل من خلال تطبيق الهاتف المحمول عبر الواي فاي.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="section-padding bg-primary/5">
-            <div class="container mx-auto text-center">
-                <h3 class="text-3xl md:text-5xl font-heading font-serif text-foreground mb-8">هل لديك مشروع مشابه؟</h3>
-                <p class="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto font-light">
-                    نحن متخصصون في تحويل المساحات العادية إلى أنظمة مستدامة وذكية. دعنا نساعدك في تصميم نظامك القادم.
-                </p>
-                <div class="flex flex-col md:flex-row gap-6 justify-center">
-                    <a href="contact.html" class="px-10 py-5 bg-primary text-white rounded-full font-bold text-lg hover:bg-primary-dark transition-all shadow-xl shadow-primary/20">تواصل معي الآن</a>
-                    <a href="portfolio.html" class="px-10 py-5 border border-primary text-primary rounded-full font-bold text-lg hover:bg-primary/5 transition-all">العودة للمعرض</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-background border-t border-border pt-24 pb-12">
-        <div class="container mx-auto px-6 md:px-12 text-center">
-            <p class="text-muted-foreground/50 text-[10px] uppercase tracking-widest font-bold">
-                © 2026 أحمد مبارك. جميع الحقوق محفوظة.
-            </p>
+        <div class="bento-card p-5 text-center">
+          <div class="text-2xl font-mono font-bold text-primary">6 Zones</div>
+          <div class="text-xs text-muted-foreground mt-1" data-ar="مناطق هيدروليكية مستقلة" data-en="Independent Hydro-Zones">مناطق هيدروليكية مستقلة</div>
         </div>
-    </footer>
+        <div class="bento-card p-5 text-center">
+          <div class="text-2xl font-mono font-bold text-primary">PC Drip</div>
+          <div class="text-xs text-muted-foreground mt-1" data-ar="تغطية متساوية رغم تفاوت المناسيب" data-en="Uniform Pressure Distribution">تغطية متساوية رغم تفاوت المناسيب</div>
+        </div>
+      </div>
 
-    <!-- Quick Nav Dock -->
-    <nav class="quick-nav" aria-label="تنقل سريع">
-        <a href="index.html" title="الرئيسية"><i data-lucide="home" class="w-4 h-4"></i></a>
-        <a href="about.html" title="من أنا"><i data-lucide="user" class="w-4 h-4"></i></a>
-        <a href="services.html" title="الخدمات"><i data-lucide="cog" class="w-4 h-4"></i></a>
-        <a href="portfolio.html" title="أعمالي"><i data-lucide="briefcase" class="w-4 h-4"></i></a>
-    </nav>
+      <div class="bento-card p-6 sm:p-8 space-y-6 text-sm sm:text-base text-muted-foreground leading-relaxed">
+        <div>
+          <h2 class="text-xl font-bold text-foreground mb-2" data-ar="التحدي الهندسي" data-en="Engineering Challenge">التحدي الهندسي</h2>
+          <p data-ar="عانت الحديقة من جفاف مناطق محددة وارتفاع فواتير المياه بسبب تفاوت المناسيب وتنوع الغطاء النباتي (نخيل، شجيرات زينة، ونجيل) مع اعتماد الري اليدوي." data-en="Uneven elevation grades and mixed vegetation (palms, ornamentals, and turf) caused dry spots and water waste under manual watering.">
+            عانت الحديقة من جفاف مناطق محددة وارتفاع فواتير المياه بسبب تفاوت المناسيب وتنوع الغطاء النباتي (نخيل، شجيرات زينة، ونجيل) مع اعتماد الري اليدوي.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-foreground mb-2" data-ar="الحل المطبق" data-en="Implemented Solution">الحل المطبق</h2>
+          <ul class="list-disc ps-5 space-y-2">
+            <li data-ar="تقسيم الشبكة إلى 6 مناطق مستقلة حسب الاحتياج المائي لكل نوع نباتي." data-en="Segmented the network into 6 hydro-zones matching plant water requirements.">تقسيم الشبكة إلى 6 مناطق مستقلة حسب الاحتياج المائي لكل نوع نباتي.</li>
+            <li data-ar="استخدام خراطيم تنقيط معوضة للضغط (Pressure Compensating) لضمان ثبات التصريف." data-en="Installed pressure-compensating GR drip tubing for uniform emitter discharge.">استخدام خراطيم تنقيط معوضة للضغط (Pressure Compensating) لضمان ثبات التصريف.</li>
+            <li data-ar="ربط محابس Rain Bird بلوحة تحكم ذكية وحساس مطر لإيقاف الري تلقائياً." data-en="Integrated Rain Bird solenoid valves with a Wi-Fi smart controller and rain sensor.">ربط محابس Rain Bird بلوحة تحكم ذكية وحساس مطر لإيقاف الري تلقائياً.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
 
-    <!-- Script (Minified) -->
-    <script src="public/script.min.js?v=4.1" defer></script>
+  <footer class="border-t border-border bg-surface py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+      <span data-ar="© 2026 أحمد محمد مبارك" data-en="© 2026 Ahmed Mohamed Mobarak">© 2026 أحمد محمد مبارك</span>
+      <a href="portfolio.html" class="text-primary font-semibold hover:underline" data-ar="العودة للمشاريع" data-en="Back to Projects">العودة للمشاريع</a>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-6 h-6"></i></a>
+  <script src="public/script.min.js?v=7.0" defer></script>
 </body>
 </html>

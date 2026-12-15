@@ -1,0 +1,13 @@
+# Build tools (not needed in deployment)
+node_modules/
+package-lock.json
+
+# Source files (pre-compiled, not needed in deployment)
+tailwind-input.css
+tailwind.config.js
+minify.js
+download-lucide.js
+
+# Dev artifacts
+.DS_Store
+Thumbs.db
