@@ -104,14 +104,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const normalizeRoute = (p) => {
+    const clean = (p || '').split('?')[0].split('#')[0].split('/').pop() || 'index';
+    return clean.replace(/\.html$/i, '') || 'index';
+  };
+  const currentRoute = normalizeRoute(window.location.pathname);
   document.querySelectorAll('.nav-link, .mobile-nav-link').forEach((link) => {
-    const href = link.getAttribute('href');
-    if (href === currentFile || (currentFile === '' && href === 'index.html')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
+    const linkRoute = normalizeRoute(link.getAttribute('href'));
+    link.classList.toggle('active', linkRoute === currentRoute);
   });
 
   /* ── 5. SCROLL PROGRESS & BACK TO TOP ──────────────────── */
@@ -529,36 +529,79 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => window.print());
   });
 
-  /* ── 16. NETLIFY CONTACT & NEWSLETTER FORMS ────────────── */
+  /* ── 16. UNIVERSAL CONTACT & NEWSLETTER FORMS ──────────── */
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     let lastSubmit = 0;
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (Date.now() - lastSubmit < 6000) return;
+      if (Date.now() - lastSubmit < 3000) return;
       lastSubmit = Date.now();
+
+      const formData = new FormData(contactForm);
+      if (formData.get('bot-field')) return;
+
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const subject = String(formData.get('subject') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      if (!name || !email || !message) return;
+
+      const formatted = [
+        `الاسم / Name: ${name}`,
+        `البريد / Email: ${email}`,
+        `الموضوع / Subject: ${subject}`,
+        `الرسالة / Message:\n${message}`
+      ].join('\n');
+
+      const waLink = document.getElementById('form-wa-link');
+      const mailLink = document.getElementById('form-mail-link');
+      const copyBtn = document.getElementById('form-copy-btn');
+      const optionsBox = document.getElementById('contact-send-options');
+
+      if (waLink) waLink.href = `https://wa.me/201062756257?text=${encodeURIComponent(formatted)}`;
+      if (mailLink) mailLink.href = `mailto:ahmedmoparkjop@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(formatted)}`;
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(formatted);
+            showToast(currentLang === 'en' ? 'Message copied!' : 'تم نسخ نص الرسالة!');
+          } catch {
+            showToast(email);
+          }
+        };
+      }
 
       const btn = document.getElementById('submit-btn');
       const label = btn?.querySelector('.btn-label');
       const origText = label?.textContent || '';
       if (btn) btn.disabled = true;
-      if (label) label.textContent = currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...';
+      if (label) label.textContent = currentLang === 'en' ? 'Preparing...' : 'جاري التجهيز...';
 
-      try {
-        const formData = new FormData(contactForm);
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString(),
-        });
-        if (!res.ok) throw new Error('Network error');
+      let deliveredViaNetlify = false;
+      if (window.location.hostname.endsWith('netlify.app')) {
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          });
+          deliveredViaNetlify = res.ok;
+        } catch {
+          deliveredViaNetlify = false;
+        }
+      }
+
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = origText;
+
+      if (deliveredViaNetlify) {
         contactForm.reset();
         showToast(currentLang === 'en' ? 'Message sent successfully!' : 'تم إرسال رسالتك بنجاح!');
-      } catch {
-        showToast(currentLang === 'en' ? 'Direct send unavailable locally — use WhatsApp or Email!' : 'تعذر الإرسال التلقائي — تواصل عبر واتساب أو البريد مباشرة!');
-      } finally {
-        if (btn) btn.disabled = false;
-        if (label) label.textContent = origText;
+      } else {
+        optionsBox?.classList.remove('hidden');
+        optionsBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast(currentLang === 'en' ? 'Message ready — choose WhatsApp or Email below!' : 'رسالتك جاهزة — اختر الإرسال عبر واتساب أو البريد بالأسفل!');
       }
     });
   }

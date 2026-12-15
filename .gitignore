@@ -1,13 +1,8 @@
-# Build tools (not needed in deployment)
+# Dependencies & Vercel local cache
 node_modules/
-package-lock.json
+.vercel/
+dist/
 
-# Source files (pre-compiled, not needed in deployment)
-tailwind-input.css
-tailwind.config.js
-minify.js
-download-lucide.js
-
-# Dev artifacts
+# OS files
 .DS_Store
 Thumbs.db

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="public/tailwind.min.css">
   <link rel="stylesheet" href="public/style.min.css?v=7.0">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body class="bg-background text-foreground blueprint-bg">
 
@@ -20,7 +20,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0">
         <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-          <i data-lucide="droplets" class="w-5 h-5"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-droplets w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="droplets" aria-hidden="true">
+  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+</svg>
+
         </div>
         <div class="leading-tight">
           <span class="block font-bold text-sm sm:text-base" data-ar="أحمد مبارك" data-en="Ahmed Mobarak">أحمد مبارك</span>
@@ -39,12 +44,39 @@
       <div class="flex items-center gap-2 shrink-0">
         <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-border bg-surface text-xs font-mono font-semibold hover:border-primary"><span class="lang-toggle-label">EN</span></button>
         <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-border bg-surface hover:border-primary" aria-label="Toggle dark mode">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-moon w-4 h-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-sun w-4 h-4 hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+
         </button>
         <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-lg border border-border bg-surface" aria-label="Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-          <i data-lucide="x" class="w-5 h-5 hidden"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-menu w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-x w-5 h-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+
         </button>
       </div>
     </div>
@@ -91,9 +123,46 @@
             <textarea id="c-msg" name="message" rows="5" required class="field-input resize-none" placeholder="اكتب رسالتك هنا..." data-placeholder-ar="اكتب رسالتك هنا..." data-placeholder-en="Write your message here..."></textarea>
           </div>
           <button id="submit-btn" type="submit" class="btn-solid px-6 py-3 text-sm w-full sm:w-auto">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span class="btn-label" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+            <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-send w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true">
+  <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" />
+</svg>
+
+            <span class="btn-label" data-ar="تجهيز وإرسال الرسالة" data-en="Prepare & Send Message">تجهيز وإرسال الرسالة</span>
           </button>
+
+          <div id="contact-send-options" class="hidden p-4 rounded-2xl bg-background border border-primary/30 space-y-3">
+            <p class="text-xs font-semibold text-foreground" data-ar="اختر قناة التسليم الفورية لإرسال رسالتك الآن:" data-en="Choose your instant delivery channel to send now:">اختر قناة التسليم الفورية لإرسال رسالتك الآن:</p>
+            <div class="flex flex-wrap gap-2">
+              <a id="form-wa-link" href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="btn-solid px-4 py-2 text-xs">
+                <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true">
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg>
+
+                <span data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</span>
+              </a>
+              <a id="form-mail-link" href="mailto:ahmedmoparkjop@gmail.com" class="btn-outline px-4 py-2 text-xs">
+                <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-mail w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+
+                <span data-ar="فتح تطبيق البريد" data-en="Open Email App">فتح تطبيق البريد</span>
+              </a>
+              <button id="form-copy-btn" type="button" class="btn-outline px-4 py-2 text-xs">
+                <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-copy w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+
+                <span data-ar="نسخ الرسالة" data-en="Copy Message">نسخ الرسالة</span>
+              </button>
+            </div>
+          </div>
         </form>
       </section>
 
@@ -110,56 +179,113 @@
                 <div class="text-xs font-mono text-muted-foreground">linkedin.com/in/ahmed-mobarak-eng</div>
               </div>
             </div>
-            <i data-lucide="external-link" class="w-4 h-4 text-muted-foreground"></i>
+            <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-external-link w-4 h-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true">
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+
           </a>
 
           <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-background border border-border hover:border-primary transition-colors">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></div>
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-message-circle w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true">
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg>
+</div>
               <div>
                 <div class="font-bold text-sm" data-ar="واتساب / هاتف مباشر" data-en="WhatsApp / Direct Phone">واتساب / هاتف مباشر</div>
                 <div class="text-xs font-mono text-muted-foreground" dir="ltr">+20 106 275 6257</div>
               </div>
             </div>
-            <i data-lucide="external-link" class="w-4 h-4 text-muted-foreground"></i>
+            <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-external-link w-4 h-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true">
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+
           </a>
 
           <button type="button" class="copy-email-btn w-full flex items-center justify-between p-3.5 rounded-xl bg-background border border-border hover:border-primary transition-colors text-start">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></div>
+              <div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-mail w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+</div>
               <div>
                 <div class="font-bold text-sm" data-ar="نسخ البريد الإلكتروني" data-en="Copy Email Address">نسخ البريد الإلكتروني</div>
                 <div class="text-xs font-mono text-muted-foreground">ahmedmoparkjop@gmail.com</div>
               </div>
             </div>
-            <i data-lucide="copy" class="w-4 h-4 text-muted-foreground"></i>
+            <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-copy w-4 h-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+
           </button>
 
           <a href="https://t.me/Eng_Moparak" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-background border border-border hover:border-primary transition-colors">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i data-lucide="send" class="w-4 h-4"></i></div>
+              <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center"><!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-send w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true">
+  <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" />
+</svg>
+</div>
               <div>
                 <div class="font-bold text-sm" data-ar="قناة تيليجرام الهندسية" data-en="Telegram Engineering Channel">قناة تيليجرام الهندسية</div>
                 <div class="text-xs font-mono text-muted-foreground">@Eng_Moparak</div>
               </div>
             </div>
-            <i data-lucide="external-link" class="w-4 h-4 text-muted-foreground"></i>
+            <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-external-link w-4 h-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true">
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+
           </a>
 
           <div class="grid grid-cols-2 gap-3 pt-2">
             <button type="button" class="download-vcard-btn btn-solid py-2.5 px-3 text-xs">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-user-plus w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-plus" aria-hidden="true">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <line x1="19" x2="19" y1="8" y2="14" />
+  <line x1="22" x2="16" y1="11" y2="11" />
+</svg>
+
               <span data-ar="حفظ جهة الاتصال" data-en="Save vCard">حفظ جهة الاتصال</span>
             </button>
             <a href="cv.html" class="btn-outline py-2.5 px-3 text-xs">
-              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-file-text w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+
               <span data-ar="عرض السيرة (CV)" data-en="View CV">عرض السيرة (CV)</span>
             </a>
           </div>
         </div>
 
         <div class="bento-card p-5 flex items-center gap-3 text-xs text-muted-foreground">
-          <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-map-pin w-4 h-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true">
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>
+
           <span data-ar="أشمون، المنوفية، مصر — متاح للعمل في القاهرة الكبرى، الساحل الشمالي، والمشروعات الإقليمية." data-en="Ashmoun, Menoufia, Egypt — Available across Greater Cairo, North Coast & regional projects.">أشمون، المنوفية، مصر — متاح للعمل في القاهرة الكبرى، الساحل الشمالي، والمشروعات الإقليمية.</span>
         </div>
       </aside>

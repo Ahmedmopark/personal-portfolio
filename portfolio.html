@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="public/tailwind.min.css">
   <link rel="stylesheet" href="public/style.min.css?v=7.0">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body class="bg-background text-foreground blueprint-bg">
 
@@ -20,7 +20,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0">
         <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-          <i data-lucide="droplets" class="w-5 h-5"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-droplets w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="droplets" aria-hidden="true">
+  <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" />
+  <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
+</svg>
+
         </div>
         <div class="leading-tight">
           <span class="block font-bold text-sm sm:text-base" data-ar="أحمد مبارك" data-en="Ahmed Mobarak">أحمد مبارك</span>
@@ -41,13 +46,40 @@
       <div class="flex items-center gap-2 shrink-0">
         <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-border bg-surface text-xs font-mono font-semibold hover:border-primary"><span class="lang-toggle-label">EN</span></button>
         <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-border bg-surface hover:border-primary" aria-label="Toggle dark mode">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-moon w-4 h-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-sun w-4 h-4 hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+
         </button>
         <a href="contact.html" class="hidden sm:inline-flex btn-solid px-4 py-2 text-xs" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
         <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 rounded-lg border border-border bg-surface" aria-label="Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-          <i data-lucide="x" class="w-5 h-5 hidden"></i>
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-menu w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+
+          <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-x w-5 h-5 hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+
         </button>
       </div>
     </div>
@@ -159,7 +191,12 @@
             <div class="mt-5 pt-4 border-t border-border">
               <a href="project1.html" class="text-sm font-semibold text-primary inline-flex items-center gap-1.5 hover:underline">
                 <span data-ar="اقرأ دراسة الحالة الكاملة" data-en="Read Full Case Study">اقرأ دراسة الحالة الكاملة</span>
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-arrow-left w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" aria-hidden="true">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+
               </a>
             </div>
           </article>
@@ -191,7 +228,12 @@
             <div class="mt-5 pt-4 border-t border-border">
               <a href="index.html#lab" class="text-sm font-semibold text-primary inline-flex items-center gap-1.5 hover:underline">
                 <span data-ar="جرّب النسخة التفاعلية الآن" data-en="Try Live Web Edition">جرّب النسخة التفاعلية الآن</span>
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-arrow-left w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" aria-hidden="true">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+
               </a>
             </div>
           </article>
@@ -213,7 +255,19 @@
           <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/65 text-white text-xs font-semibold">Before</span>
           <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg -translate-x-1/2 pointer-events-none" style="left: 50%;">
             <div class="w-9 h-9 rounded-full bg-white text-primary shadow-md flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-border">
-              <i data-lucide="sliders" class="w-4 h-4"></i>
+              <!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-sliders w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders" aria-hidden="true">
+  <path d="M10 8h4" />
+  <path d="M12 21v-9" />
+  <path d="M12 8V3" />
+  <path d="M17 16h4" />
+  <path d="M19 12V3" />
+  <path d="M19 21v-5" />
+  <path d="M3 14h4" />
+  <path d="M5 10V3" />
+  <path d="M5 21v-7" />
+</svg>
+
             </div>
           </div>
         </div>
@@ -291,7 +345,11 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-6 h-6"></i></a>
+  <a href="https://wa.me/201062756257" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp"><!-- @license lucide-static v1.17.0 - ISC -->
+<svg class="lucide lucide-message-circle w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true">
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg>
+</a>
   <script src="public/script.min.js?v=7.0" defer></script>
 </body>
 </html>
